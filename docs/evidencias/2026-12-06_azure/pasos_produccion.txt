@@ -1,0 +1,90 @@
+Pasos de producción · 2026-12-06 02:06:38 UTC · sudoku-grupo4
+
+
+===== Partida real con el usuario de prueba (S2, S3, S4, C03, C04, C06, C08, C10) · repetida tras corregir el script (los rechazos 400 no consumen número de secuencia)
+
+S3 número incorrecto en (0,0): HTTP 200, resultado=incorrecto, errores=1
+S2 modificar casilla inicial (0,1): HTTP 400 casilla_inicial
+S4 ingresar 7 en 6x6: HTTP 400 fuera_de_rango
+Pista en (0,4): HTTP 200, resultado=pista
+C10 misma jugada repetida (numero 2): HTTP 200, misma respuesta=False
+C04 partida completa: estado=GANADA, errores=1, pistas=1, duración=0 s, puntaje=1360
+C08 fórmula manual: (1200 + 360 − 100×1 − 100×1) × 1.0 = 1360 → IGUAL
+C06 jugada tras el final: HTTP 409
+C03 otro usuario abre la partida: HTTP 404, API estado: HTTP 404
+Partida c08830ab-44de-4d0e-a699-988f4e9bec77
+Nota C10: la repetición devuelve la respuesta guardada con la marca "duplicada": true; la pista no se cuenta dos veces (pistas=1).
+===== S1 · verificar_sudokus (unicidad y validez de todas las plantillas) · 02:06:40
+540 plantillas verificadas: todas correctas.
+
+===== 8.1 · Pruebas automatizadas dentro del contenedor (PostgreSQL) · 02:06:41
+Ran 35 tests in 2.767s
+
+OK
+Destroying test database for alias 'default'...
+
+===== Paso 12 · Logs · 02:06:46
+$ docker compose logs --tail 5 web
+127.0.0.1 - - [05/Dec/2026:20:04:27 -0600] "GET /salud/ HTTP/1.1" 200 39 "-" "Python-urllib/3.12"
+127.0.0.1 - - [05/Dec/2026:20:04:57 -0600] "GET /salud/ HTTP/1.1" 200 39 "-" "Python-urllib/3.12"
+127.0.0.1 - - [05/Dec/2026:20:05:28 -0600] "GET /salud/ HTTP/1.1" 200 39 "-" "Python-urllib/3.12"
+127.0.0.1 - - [05/Dec/2026:20:05:58 -0600] "GET /salud/ HTTP/1.1" 200 39 "-" "Python-urllib/3.12"
+127.0.0.1 - - [05/Dec/2026:20:06:28 -0600] "GET /salud/ HTTP/1.1" 200 39 "-" "Python-urllib/3.12"
+$ docker compose logs --tail 5 proxy
+{"level":"info","ts":1796520993.9631455,"logger":"http.acme_client","msg":"got renewal info","names":["grupo4sudokuuth.bid"],"window_start":1801624925,"window_end":1801780375,"selected_time":180162711
+{"level":"info","ts":1796520994.0673387,"logger":"http.acme_client","msg":"got renewal info","names":["grupo4sudokuuth.bid"],"window_start":1801624925,"window_end":1801780375,"selected_time":180168219
+{"level":"info","ts":1796520994.0674076,"logger":"http.acme_client","msg":"successfully downloaded available certificate chains","count":3,"first_url":"https://acme-v02.api.letsencrypt.org/acme/cert/0
+{"level":"info","ts":1796520994.0832925,"logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"grupo4sudokuuth.bid","issuer":"acme-v02.api.letsencrypt.org-directory"}
+{"level":"info","ts":1796520994.083399,"logger":"tls.obtain","msg":"releasing lock","identifier":"grupo4sudokuuth.bid"}
+
+===== Paso 13 · Detener, iniciar y reiniciar · 02:06:47
+ Container proyecto-web-1 Stopping 
+ Container proyecto-web-1 Stopped 
+/salud/ con web detenido -> 502
+ Container proyecto-db-1 Waiting 
+ Container proyecto-db-1 Healthy 
+ Container proyecto-web-1 Starting 
+ Container proyecto-web-1 Started 
+/salud/ tras start -> 200
+ Container proyecto-web-1 Restarting 
+ Container proyecto-web-1 Started 
+/salud/ tras restart -> 200
+
+===== Paso 14 · Actualizar conservando los datos · 02:07:02
+Antes:   
+usuarios=2 partidas=1 ganadas=0 plantillas=540
+Versión antes: 237f14c Evidencias en producción: arquitectura, carga, fallo controlado, respaldo y S6; números reales en la presentación
+ 1 file changed, 6 insertions(+)
+ create mode 100644 tasks/lessons.md
+Versión después: 9c2e3bd Lecciones: validar contra la lista final del enunciado
+ Image proyecto-web Built 
+ Container proyecto-web-1 Starting 
+ Container proyecto-web-1 Started 
+  No migrations to apply.
+Después: 
+usuarios=2 partidas=1 ganadas=0 plantillas=540
+/salud/ -> 200
+
+===== Paso 16 · Persistencia al recrear contenedores (down sin -v, up -d) · 02:07:24
+Antes:   
+usuarios=2 partidas=1 ganadas=0 plantillas=540
+ Network proyecto_backend Removing 
+ Network proyecto_frontend Removed 
+ Network proyecto_backend Removed 
+$ docker compose ps -a
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+DRIVER    VOLUME NAME
+local     proyecto_caddy_config
+local     proyecto_caddy_data
+local     proyecto_pgdata
+local     proyecto_static
+ Container proyecto-web-1 Started 
+ Container proyecto-proxy-1 Starting 
+ Container proyecto-proxy-1 Started 
+Después: 
+usuarios=2 partidas=1 ganadas=0 plantillas=540
+/salud/ -> 200
+SERVICE   STATUS
+db        Up 20 seconds (healthy)
+proxy     Up 9 seconds
+web       Up 9 seconds (healthy)

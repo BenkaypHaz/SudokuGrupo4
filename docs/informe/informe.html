@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe técnico · Proyecto 4 · Sudoku · Grupo 4</title>
+<style>
+  @page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+  :root { --tinta:#1D1B18; --texto:#3E3830; --rojo:#B8362A; --azul:#2A4699; --linea:#CFC3AE; --suave:#F4EDE1; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "DM Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: var(--texto); margin: 0; }
+  h1, h2, h3, h4 { font-family: Georgia, "EB Garamond", serif; color: var(--tinta); line-height: 1.2; }
+  h1 { font-size: 22pt; margin: 0 0 6mm; padding-bottom: 2mm; border-bottom: 2px solid var(--rojo); break-before: page; }
+  h2 { font-size: 14pt; margin: 7mm 0 2.5mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 2.6mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; break-inside: auto; }
+  th, td { border: 1px solid var(--linea); padding: 1.4mm 2mm; text-align: left; vertical-align: top; }
+  th { background: var(--suave); color: var(--tinta); font-weight: 700; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  h2, h3 { break-after: avoid; }
+  code, .mono { font-family: Consolas, "JetBrains Mono", monospace; font-size: 8.8pt; }
+  td code { font-size: 8.3pt; }
+  pre { font-family: Consolas, "JetBrains Mono", monospace; font-size: 8.3pt; line-height: 1.38; background: #24211D; color: #EDE6D8; padding: 3mm 4mm; border-radius: 2mm; white-space: pre-wrap; break-inside: avoid; margin: 2mm 0 4mm; }
+  pre .c { color: #A89D88; }
+  figure { margin: 3mm 0 5mm; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid var(--linea); border-radius: 1.5mm; }
+  figcaption { font-size: 8.8pt; color: #6A6152; margin-top: 1.5mm; }
+  .fila-img { display: flex; gap: 4mm; align-items: flex-start; }
+  .fila-img figure { flex: 1; }
+  .nota { border-left: 3px solid var(--azul); background: #EEF1F8; padding: 2.5mm 3.5mm; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  .alerta { border-left: 3px solid var(--rojo); background: #F8ECEA; padding: 2.5mm 3.5mm; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  .ok { color: #2F6B2F; font-weight: 700; }
+  .pend { color: var(--rojo); font-weight: 700; }
+  /* Portada */
+  .portada { height: 250mm; display: flex; flex-direction: column; text-align: center; }
+  .portada .logo { margin: 0 auto 8mm; width: 46mm; height: 46mm; display: flex; align-items: center; justify-content: center; }
+  .portada .logo img { max-width: 46mm; max-height: 46mm; }
+  .portada .logo.vacio { border: 1.5px dashed var(--linea); border-radius: 3mm; color: #9A8F7C; font-size: 9pt; }
+  .portada .uni { font-size: 13pt; font-weight: 700; color: var(--tinta); letter-spacing: .5px; }
+  .portada .carrera { font-size: 11pt; margin-top: 1mm; }
+  .portada .titulo { font-family: Georgia, serif; font-size: 28pt; color: var(--tinta); margin: 16mm 0 3mm; line-height: 1.1; }
+  .portada .sub { font-size: 12pt; color: var(--rojo); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+  .portada table { width: 150mm; margin: 12mm auto 0; font-size: 10pt; }
+  .portada td, .portada th { text-align: left; }
+  .portada .datos { margin-top: auto; font-size: 10.5pt; line-height: 1.7; }
+  .indice { columns: 1; font-size: 10.5pt; }
+  .indice li { margin-bottom: 1.2mm; }
+  .k { display: inline-block; background: var(--suave); border: 1px solid var(--linea); border-radius: 1mm; padding: 0 1.5mm; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PORTADA ============================== -->
+<section class="portada">
+  <div class="logo vacio" id="logo">Logo de la universidad<br>(docs/informe/logo-uth.png)</div>
+  <div class="uni">Universidad Tecnológica de Honduras</div>
+  <div class="carrera">Ingeniería en Computación · Arquitectura de Computadoras</div>
+  <div class="titulo">Sudoku: completar la cuadrícula sin repetir números</div>
+  <div class="sub">Proyecto 4 · Informe técnico · Grupo 4</div>
+  <table>
+    <thead><tr><th>Integrante</th><th>Número de cuenta</th></tr></thead>
+    <tr><td>José Benkay Zelaya Ham</td><td>202410010191</td></tr>
+    <tr><td>Jesús Andrés Herrera Velásquez</td><td>202010010221</td></tr>
+    <tr><td>Dilber Alexander Betanco Ordóñez</td><td>202410110206</td></tr>
+    <tr><td>Alex Eduardo Moreno Ortez</td><td>202330110123</td></tr>
+    <tr><td>Noé Rafael Banegas Núñez</td><td>202410110014</td></tr>
+    <tr><td>Erika Patricia Lagos</td><td>201910110345</td></tr>
+    <tr><td>Ruth Lizeth Palacios Ordóñez</td><td>202410110195</td></tr>
+    <tr><td>Yolanda Isamary Godoy Sierra</td><td>202410110402</td></tr>
+  </table>
+  <div class="datos">
+    <b>Catedrático:</b> Ing. Ricardo Enrique Lagos Mendoza<br>
+    <b>URL pública:</b> https://grupo4sudokuuth.bid · <b>Repositorio:</b> github.com/BenkaypHaz/SudokuGrupo4<br>
+    <b>Fecha:</b> <span id="fecha">diciembre de 2026</span>
+  </div>
+</section>
+
+<!-- ============================== ÍNDICE ============================== -->
+<h1>Contenido</h1>
+<ol class="indice">
+  <li>Introducción y descripción del juego</li>
+  <li>Reglas, parámetros por nivel, justificación y fórmula de puntaje</li>
+  <li>Diseño: pantallas, modelo de datos, rutas y arquitectura</li>
+  <li>Implementación: lógica del servidor, validaciones, tiempo y sonido</li>
+  <li>Infraestructura: Dockerfile, Compose, redes, volúmenes, variables y proxy</li>
+  <li>Despliegue: servidor, dominio, HTTPS y los 16 pasos</li>
+  <li>Administración: recursos, docker stats, carga, fallo controlado, actualización y respaldo</li>
+  <li>Pruebas: casos del juego, pruebas comunes y pruebas automatizadas</li>
+  <li>Conclusiones técnicas</li>
+  <li>Bibliografía</li>
+  <li>Anexo A · Bitácora de uso de inteligencia artificial</li>
+  <li>Anexo B · Créditos de recursos</li>
+  <li>Anexo C · Organización del grupo</li>
+</ol>
+<div class="nota">Todas las cifras de este informe se midieron en el servidor de producción el 5 y 6 de diciembre de 2026 (hora UTC). Las salidas completas de cada comando están en el repositorio, en <code>docs/evidencias/2026-12-06_azure/</code>, con un resumen en <code>resumen.md</code>.</div>
+
+<!-- ============================== 1 ============================== -->
+<h1>1. Introducción y descripción del juego</h1>
+<p>Este proyecto es un juego web de Sudoku de un solo jugador. Está construido con Python 3.12 y Django 5.2 y publicado en internet con contenedores Docker sobre una máquina virtual Linux en la nube. Cualquier persona lo abre en https://grupo4sudokuuth.bid desde una computadora o un teléfono, con HTTPS, sin instalar nada.</p>
+<p>El Sudoku consiste en completar una cuadrícula de forma que cada fila, cada columna y cada bloque contengan cada número una sola vez. Los tableros tienen <b>solución única</b>. Un comando de Django los genera por adelantado y los guarda como una biblioteca de plantillas en PostgreSQL. Durante la partida, <b>cada número que ingresa el jugador se verifica en el servidor</b> contra la solución. El navegador nunca la recibe mientras la partida está en curso.</p>
+<p>El principio de diseño que guía todo el proyecto es <b>«el navegador muestra y anima; Django decide»</b>:</p>
+<ul>
+  <li><b>El navegador</b> dibuja la cuadrícula, captura teclas y toques, muestra el temporizador con los segundos que envía el servidor y reproduce sonidos.</li>
+  <li><b>Django</b> crea la partida, guarda la hora oficial de inicio, valida cada jugada con su número de secuencia y decide la victoria, la derrota o el tiempo agotado. También calcula el puntaje una sola vez y construye el historial, las estadísticas y la clasificación.</li>
+</ul>
+<p>La relación con la asignatura está en la infraestructura real que ejecuta el juego:</p>
+<ul>
+  <li>Una VM con 2 vCPU x86_64 sobre el hipervisor de Microsoft Azure.</li>
+  <li>Un kernel Linux compartido por los contenedores.</li>
+  <li>Límites de CPU y memoria aplicados con cgroups.</li>
+  <li>Redes aisladas, con la base de datos en una red interna sin salida a internet.</li>
+  <li>Volúmenes que conservan los datos.</li>
+  <li>La administración del sistema: medición con <code>docker stats</code>, prueba de carga, fallo controlado, actualización, respaldo y recuperación.</li>
+</ul>
+
+<h2>1.1 Objetivos</h2>
+<ul>
+  <li>Generar tableros válidos con solución única mediante <i>backtracking</i>, separando la generación, que consume mucha CPU, del juego en línea.</li>
+  <li>Validar en el servidor cada jugada, el tiempo y el puntaje, con idempotencia ante reintentos y doble clic.</li>
+  <li>Persistir usuarios, partidas, movimientos, historial y clasificación en PostgreSQL 16.</li>
+  <li>Construir la imagen con un Dockerfile, orquestar proxy, aplicación y base con Docker Compose, y publicar con HTTPS, <code>DEBUG=False</code> y los secretos fuera del repositorio.</li>
+  <li>Medir y explicar el consumo de CPU, memoria y red, y demostrar la recuperación ante fallos y desde un respaldo.</li>
+</ul>
+
+<h2>1.2 Resumen de la solución</h2>
+<table>
+  <thead><tr><th>Capa</th><th>Tecnología</th><th>Detalle</th></tr></thead>
+  <tr><td>Interfaz</td><td>Plantillas Django, HTML, CSS y JavaScript</td><td>Cuadrícula adaptable desde 360 px, teclado numérico táctil, flechas, notas (lápiz), modo claro y oscuro, y llamadas <code>fetch</code> con token CSRF</td></tr>
+  <tr><td>Aplicación</td><td>Django 5.2 + Gunicorn 23</td><td>Apps <code>cuentas</code> (registro y perfil) y <code>juego</code> (lógica, API, historial y clasificación). 3 procesos trabajadores</td></tr>
+  <tr><td>Datos</td><td>PostgreSQL 16</td><td>Restricciones únicas para la idempotencia, bloqueo de fila y biblioteca de 540 plantillas en producción</td></tr>
+  <tr><td>Proxy</td><td>Caddy 2</td><td>Certificado de Let's Encrypt automático, redirección de HTTP a HTTPS y archivos estáticos</td></tr>
+  <tr><td>Infraestructura</td><td>Docker Engine 29 + Compose v2</td><td>Servicios <code>proxy</code>, <code>web</code> y <code>db</code>; redes <code>frontend</code> y <code>backend</code> (interna); volúmenes <code>pgdata</code> y <code>static</code></td></tr>
+  <tr><td>Servidor</td><td>Ubuntu 24.04 LTS en Azure</td><td>Standard_B2ats_v2: 2 vCPU AMD EPYC 7763, 1 GB de RAM + 2 GB de swap, 30 GB de disco</td></tr>
+</table>
+
+<!-- ============================== 2 ============================== -->
+<h1>2. Reglas, parámetros por nivel y puntaje</h1>
+<h2>2.1 Reglas</h2>
+<ol>
+  <li>Fácil usa una cuadrícula de 6 × 6 (números del 1 al 6, bloques de 2 × 3). Normal y Difícil usan 9 × 9 (números del 1 al 9, bloques de 3 × 3).</li>
+  <li>Las casillas iniciales no se pueden modificar: el servidor responde <code>400 casilla_inicial</code>.</li>
+  <li>Cada número ingresado se verifica:
+    <ul>
+      <li>si es correcto, queda fijo en azul;</li>
+      <li>si es incorrecto, se rechaza, la casilla sigue vacía y suma 1 error.</li>
+    </ul>
+  </li>
+  <li>Una pista de ayuda revela el valor correcto de la casilla vacía que elija el jugador y descuenta 100 puntos.</li>
+  <li>Se gana al completar todas las casillas. Se pierde al <b>superar</b> los errores permitidos: con 4 permitidos, el quinto error termina la partida como <code>PERDIDA</code>.</li>
+  <li>Las notas (lápiz) son solo del navegador: no se envían ni cuentan como jugadas.</li>
+</ol>
+
+<h2>2.2 Parámetros por nivel</h2>
+<table>
+  <thead><tr><th>Parámetro</th><th>Fácil</th><th>Normal</th><th>Difícil</th></tr></thead>
+  <tr><td>Cuadrícula</td><td>6 × 6 (36 casillas)</td><td>9 × 9 (81 casillas)</td><td>9 × 9 (81 casillas)</td></tr>
+  <tr><td>Casillas iniciales / por completar</td><td>18 / 18</td><td>36 / 45</td><td>28 / 53</td></tr>
+  <tr><td>Errores permitidos</td><td>5</td><td>4</td><td>3</td></tr>
+  <tr><td>Pistas de ayuda (costo)</td><td>2 (−100 c/u)</td><td>1 (−100)</td><td>Ninguna</td></tr>
+  <tr><td>Resaltar conflictos de fila, columna y bloque</td><td>Sí</td><td>Sí</td><td>No</td></tr>
+  <tr><td>Tiempo límite</td><td>360 s</td><td>900 s</td><td>1200 s</td></tr>
+  <tr><td>Multiplicador</td><td>× 1.0</td><td>× 1.5</td><td>× 2.0</td></tr>
+</table>
+<p>Los parámetros viven en un único archivo, <code>juego/niveles.py</code>. Cambiar un nivel (por ejemplo, durante la defensa) es editar una línea y redesplegar con <code>docker compose build web &amp;&amp; docker compose up -d web</code>.</p>
+<h3>Justificación</h3>
+<ul>
+  <li><b>Fácil</b> permite aprender las reglas en un tablero pequeño: 18 casillas en 6 minutos son 20 segundos por casilla.</li>
+  <li><b>Normal y Difícil</b> usan el tablero clásico. Difícil tiene 8 casillas iniciales menos, lo que exige deducciones encadenadas; además no da pistas ni resalta conflictos.</li>
+  <li><b>Tiempos:</b> un jugador intermedio resuelve un 9 × 9 de 36 pistas en 10 a 15 minutos. Los límites de 15 y 20 minutos dan margen sin volver trivial el reto.</li>
+  <li><b>Diferencias reales:</b> los niveles cambian condiciones de juego (tablero, tiempo, errores, ayudas y retroalimentación), no solo colores o nombres.</li>
+</ul>
+
+<h2>2.3 Estados de la partida y finalización</h2>
+<table>
+  <thead><tr><th>Estado</th><th>Condición</th><th>¿Acepta jugadas?</th><th>Puntaje</th></tr></thead>
+  <tr><td><code>EN_CURSO</code></td><td>Partida activa dentro del tiempo</td><td>Sí</td><td>—</td></tr>
+  <tr><td><code>GANADA</code></td><td>Todas las casillas completas a tiempo</td><td>No (409)</td><td>Fórmula</td></tr>
+  <tr><td><code>PERDIDA</code></td><td>Se superan los errores permitidos</td><td>No (409)</td><td>0</td></tr>
+  <tr><td><code>TIEMPO_AGOTADO</code></td><td>El servidor detecta el límite (más 2 s de gracia)</td><td>No (409)</td><td>0</td></tr>
+  <tr><td><code>ABANDONADA</code></td><td>El jugador abandona o inicia otra partida (con confirmación)</td><td>No (409)</td><td>0</td></tr>
+</table>
+
+<h2>2.4 Fórmula de puntaje</h2>
+<pre>Puntaje = (1200 + 1 × segundos restantes − 100 × errores − 100 × pistas) × multiplicador
+mínimo: 100 × multiplicador si gana · valores intermedios redondeados al entero más cercano</pre>
+<p><b>Ejemplo de la ficha (Normal):</b> 312 s restantes, 2 errores, sin pistas → (1200 + 312 − 200) × 1.5 = <b>1968</b>. Este cálculo es una prueba automatizada (<code>test_ejemplo_de_la_ficha</code>).</p>
+<p><b>Ejemplo medido en producción (Fácil):</b> la partida de demostración del usuario <code>prueba</code> terminó <code>GANADA</code> con 1 error, 1 pista y 360 s restantes. El servidor guardó 1360 puntos, que es igual al cálculo manual: (1200 + 360 − 100 − 100) × 1.0 = 1360 (caso C08).</p>
+
+<!-- ============================== 3 ============================== -->
+<h1>3. Diseño</h1>
+<h2>3.1 Pantallas y navegación</h2>
+<p>Navegación: Inicio → inicio de sesión → Instrucciones / Selección de dificultad → Tablero → Resultado → Nueva partida, Historial o Clasificación.</p>
+<p>La dirección visual se inspira en una revista de pasatiempos japonesa (el Sudoku se popularizó con la editorial Nikoli):</p>
+<ul>
+  <li>papel cálido y tinta negra;</li>
+  <li>un sello bermellón como acento;</li>
+  <li>los números del jugador en índigo;</li>
+  <li>modo claro y oscuro automáticos.</li>
+</ul>
+<div class="fila-img">
+  <figure><img src="../presentacion/capturas/01-inicio.png"><figcaption>Figura 1. Pantalla principal.</figcaption></figure>
+  <figure><img src="../presentacion/capturas/02-jugar.png"><figcaption>Figura 2. Selección de dificultad con el resumen de cada nivel.</figcaption></figure>
+</div>
+<div class="fila-img">
+  <figure><img src="../presentacion/capturas/03-partida.png"><figcaption>Figura 3. Tablero: bloques marcados, teclado numérico, tiempo, errores y pistas.</figcaption></figure>
+  <figure><img src="../presentacion/capturas/05-resultado.png"><figcaption>Figura 4. Resultado: sello, puntaje desglosado y tablero final.</figcaption></figure>
+</div>
+<div class="fila-img">
+  <figure><img src="../presentacion/capturas/06-clasificacion.png"><figcaption>Figura 5. Clasificación por nivel (10 mejores, uno por jugador).</figcaption></figure>
+  <figure><img src="../presentacion/capturas/07-perfil.png"><figcaption>Figura 6. Perfil con estadísticas por nivel y preferencias de audio.</figcaption></figure>
+  <figure style="flex:0.45"><img src="../presentacion/capturas/10-partida-movil.png"><figcaption>Figura 7. Partida en un teléfono de 360 px.</figcaption></figure>
+</div>
+
+<h2>3.2 Modelo de datos</h2>
+<table>
+  <thead><tr><th>Modelo</th><th>Campos principales</th><th>Restricciones e índices</th></tr></thead>
+  <tr><td><code>User</code> (Django)</td><td>username, email, password (hash)</td><td>username único</td></tr>
+  <tr><td><code>PerfilJugador</code></td><td>user (1:1), alias, volumen_musica, volumen_efectos, silenciado</td><td>Se crea al registrarse</td></tr>
+  <tr><td><code>PlantillaSudoku</code></td><td>tamano (6 o 9), dificultad, casillas_iniciales, tablero_inicial, solucion, huella, tiempo_generacion_ms</td><td><code>huella</code> única (SHA-256 del tablero): no hay plantillas duplicadas</td></tr>
+  <tr><td><code>Partida</code></td><td>id (UUID), usuario, dificultad, estado, inicio_servidor, limite_segundos, fin_servidor, duracion_segundos, puntaje, errores, movimientos, estado_juego (JSON), semilla</td><td>Una sola partida <code>EN_CURSO</code> por usuario (restricción única condicional); índices (dificultad, estado, puntaje) e (usuario, −inicio)</td></tr>
+  <tr><td><code>Movimiento</code></td><td>partida, numero, tipo (numero/pista), datos (f, c, valor, correcto), respuesta (JSON), creado_en, aceptado</td><td>Única (partida, numero): una jugada no se aplica dos veces</td></tr>
+</table>
+<p><code>Partida.estado_juego</code> guarda <code>plantilla_id</code>, el tablero inicial y actual, las pistas usadas y las casillas reveladas. La solución vive solo en la plantilla. Cada partida aplica una <b>permutación de dígitos</b> derivada de su <code>semilla</code>: el tablero sigue siendo válido y con solución única, pero dos partidas con la misma plantilla se ven distintas.</p>
+
+<h2>3.3 Rutas</h2>
+<table>
+  <thead><tr><th>Método y ruta</th><th>Función</th><th>Acceso</th></tr></thead>
+  <tr><td><code>GET /</code></td><td>Pantalla principal</td><td>Público</td></tr>
+  <tr><td><code>GET, POST /cuentas/registro/</code> · <code>/cuentas/login/</code></td><td>Registro e inicio de sesión</td><td>Público</td></tr>
+  <tr><td><code>POST /cuentas/logout/</code></td><td>Cierre de sesión (GET responde 405)</td><td>Sesión</td></tr>
+  <tr><td><code>GET /instrucciones/</code> · <code>GET /jugar/</code></td><td>Instrucciones y selección de dificultad</td><td>Público / sesión</td></tr>
+  <tr><td><code>POST /partidas/nueva/</code></td><td>Crea la partida (<code>confirmar=1</code> abandona la que esté en curso)</td><td>Sesión</td></tr>
+  <tr><td><code>GET /partidas/&lt;uuid&gt;/</code> · <code>/resultado/</code></td><td>Juego y pantalla final</td><td>Solo el dueño (404)</td></tr>
+  <tr><td><code>GET /api/partidas/&lt;uuid&gt;/estado/</code></td><td>Estado público y segundos restantes</td><td>Solo el dueño (401/404)</td></tr>
+  <tr><td><code>POST /api/partidas/&lt;uuid&gt;/accion/</code></td><td>Jugada con número de secuencia (JSON)</td><td>Solo el dueño</td></tr>
+  <tr><td><code>POST /api/partidas/&lt;uuid&gt;/abandonar/</code></td><td>Abandono</td><td>Solo el dueño</td></tr>
+  <tr><td><code>GET /perfil/</code> · <code>GET /historial/</code> · <code>POST /api/perfil/audio/</code></td><td>Estadísticas, historial paginado y preferencias de audio</td><td>Sesión</td></tr>
+  <tr><td><code>GET /clasificacion/?nivel=facil|normal|dificil</code></td><td>Top 10 por nivel</td><td>Público</td></tr>
+  <tr><td><code>GET /salud/</code></td><td>200 si la base responde; 503 si no</td><td>Público</td></tr>
+</table>
+<p>Códigos de la API de acciones:</p>
+<ul>
+  <li><b>200:</b> jugada aplicada, o repetición de una ya aplicada (marcada con <code>"duplicada": true</code>).</li>
+  <li><b>400:</b> JSON inválido, valor fuera de rango o casilla inicial; no consume número de secuencia.</li>
+  <li><b>401:</b> sin sesión.</li>
+  <li><b>404:</b> la partida es ajena o no existe.</li>
+  <li><b>409:</b> partida terminada, o número de secuencia usado o fuera de orden; incluye el estado actual para resincronizar.</li>
+</ul>
+
+<h2>3.4 Arquitectura del grupo</h2>
+<figure>
+<svg viewBox="0 0 760 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+  <defs><marker id="f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1D1B18"/></marker></defs>
+  <rect x="10" y="120" width="120" height="70" rx="8" fill="#FBF7F0" stroke="#1D1B18"/>
+  <text x="70" y="148" text-anchor="middle" font-weight="700">Navegador</text>
+  <text x="70" y="166" text-anchor="middle" font-size="10">computadora o teléfono</text>
+  <rect x="150" y="10" width="600" height="310" rx="10" fill="#F4EDE1" stroke="#B8362A" stroke-dasharray="5 4"/>
+  <text x="160" y="30" font-weight="700" fill="#B8362A">VM Azure · Ubuntu 24.04 · Docker Engine · 2 vCPU · 1 GB + 2 GB swap</text>
+  <text x="160" y="46" font-size="10" fill="#6A6152">ufw y grupo de seguridad: solo 22, 80 y 443 · kernel 7.0.0-1020-azure compartido por los contenedores</text>
+  <rect x="170" y="60" width="340" height="150" rx="8" fill="#EEF1F8" stroke="#2A4699"/>
+  <text x="180" y="78" font-weight="700" fill="#2A4699">red frontend</text>
+  <rect x="185" y="90" width="130" height="100" rx="6" fill="#fff" stroke="#1D1B18"/>
+  <text x="250" y="112" text-anchor="middle" font-weight="700">proxy · Caddy 2</text>
+  <text x="250" y="130" text-anchor="middle" font-size="10">publica 80 y 443</text>
+  <text x="250" y="145" text-anchor="middle" font-size="10">TLS Let's Encrypt</text>
+  <text x="250" y="160" text-anchor="middle" font-size="10">HTTP → HTTPS (308)</text>
+  <text x="250" y="175" text-anchor="middle" font-size="10">sirve /static/</text>
+  <rect x="355" y="90" width="140" height="100" rx="6" fill="#fff" stroke="#1D1B18"/>
+  <text x="425" y="112" text-anchor="middle" font-weight="700">web · Gunicorn</text>
+  <text x="425" y="130" text-anchor="middle" font-size="10">Django 5.2 · 3 workers</text>
+  <text x="425" y="145" text-anchor="middle" font-size="10">:8000 sin publicar</text>
+  <text x="425" y="160" text-anchor="middle" font-size="10">límite 1 CPU / 512 MB</text>
+  <text x="425" y="175" text-anchor="middle" font-size="10">usuario no root</text>
+  <rect x="530" y="60" width="205" height="150" rx="8" fill="#F8ECEA" stroke="#B8362A"/>
+  <text x="540" y="78" font-weight="700" fill="#B8362A">red backend (internal)</text>
+  <rect x="560" y="90" width="150" height="100" rx="6" fill="#fff" stroke="#1D1B18"/>
+  <text x="635" y="112" text-anchor="middle" font-weight="700">db · PostgreSQL 16</text>
+  <text x="635" y="130" text-anchor="middle" font-size="10">:5432 sin publicar</text>
+  <text x="635" y="145" text-anchor="middle" font-size="10">sin salida a internet</text>
+  <text x="635" y="160" text-anchor="middle" font-size="10">healthcheck pg_isready</text>
+  <line x1="130" y1="155" x2="183" y2="140" stroke="#1D1B18" stroke-width="1.6" marker-end="url(#f)"/>
+  <text x="132" y="132" font-size="10">HTTPS 443</text>
+  <line x1="315" y1="140" x2="353" y2="140" stroke="#1D1B18" stroke-width="1.6" marker-end="url(#f)"/>
+  <text x="318" y="133" font-size="9">web:8000</text>
+  <line x1="495" y1="140" x2="558" y2="140" stroke="#1D1B18" stroke-width="1.6" marker-end="url(#f)"/>
+  <text x="500" y="133" font-size="9">db:5432</text>
+  <rect x="185" y="240" width="120" height="50" rx="20" fill="#fff" stroke="#6A6152"/>
+  <text x="245" y="262" text-anchor="middle" font-weight="700">caddy_data</text><text x="245" y="278" text-anchor="middle" font-size="10">certificados</text>
+  <rect x="355" y="240" width="140" height="50" rx="20" fill="#fff" stroke="#6A6152"/>
+  <text x="425" y="262" text-anchor="middle" font-weight="700">static</text><text x="425" y="278" text-anchor="middle" font-size="10">web escribe · proxy lee</text>
+  <rect x="575" y="240" width="120" height="50" rx="20" fill="#fff" stroke="#6A6152"/>
+  <text x="635" y="262" text-anchor="middle" font-weight="700">pgdata</text><text x="635" y="278" text-anchor="middle" font-size="10">datos persistentes</text>
+  <line x1="245" y1="190" x2="245" y2="238" stroke="#6A6152" stroke-dasharray="3 3"/>
+  <line x1="425" y1="190" x2="425" y2="238" stroke="#6A6152" stroke-dasharray="3 3"/>
+  <line x1="300" y1="245" x2="355" y2="262" stroke="#6A6152" stroke-dasharray="3 3"/>
+  <line x1="635" y1="190" x2="635" y2="238" stroke="#6A6152" stroke-dasharray="3 3"/>
+</svg>
+<figcaption>Figura 8. Arquitectura de servicios, redes y volúmenes del grupo en producción.</figcaption>
+</figure>
+<p>Solo el proxy publica puertos. El servicio <code>web</code> está en las dos redes: recibe del proxy por <code>frontend</code> y habla con la base por <code>backend</code>. La red <code>backend</code> es <code>internal: true</code>: PostgreSQL no tiene ruta hacia internet ni desde internet. La protección de la base no depende del firewall, porque Docker abre en iptables los puertos que se publican aunque <code>ufw</code> no los permita. La base está protegida porque <b>no se publica</b>.</p>
+
+<!-- ============================== 4 ============================== -->
+<h1>4. Implementación</h1>
+<h2>4.1 Generación de tableros (comando <code>generar_sudokus</code>)</h2>
+<p>Generar un tablero con solución única consume mucha CPU, así que no se hace mientras el jugador espera. El comando de administración <code>python manage.py generar_sudokus --cantidad N</code> llena una biblioteca en PostgreSQL, y al crear una partida solo se elige una plantilla al azar. El algoritmo (<code>juego/sudoku.py</code>) tiene cuatro pasos:</p>
+<ol>
+  <li><b>Solución completa:</b> <i>backtracking</i> que llena la cuadrícula probando números en orden aleatorio. Elige primero la casilla con menos candidatos y lleva los candidatos de cada fila, columna y bloque en máscaras de bits.</li>
+  <li><b>Excavación:</b> quita casillas una a una en orden aleatorio. Después de cada retiro cuenta las soluciones con un solucionador que <b>se detiene al encontrar 2</b>; si hay más de una, devuelve la casilla. Se repite hasta dejar las casillas iniciales del nivel.</li>
+  <li><b>Huella:</b> calcula el SHA-256 del tablero inicial; la restricción única en la base impide guardar plantillas duplicadas.</li>
+  <li><b>Variedad:</b> al iniciar la partida se permutan los dígitos con una semilla guardada. Un tablero permutado sigue siendo válido y de solución única (prueba <code>test_permutar_digitos_conserva_validez_y_unicidad</code>).</li>
+</ol>
+<p>Cada plantilla guarda su tiempo de generación. Resultados en producción (caso S6):</p>
+<table>
+  <thead><tr><th>Nivel</th><th>Tableros nuevos</th><th>Promedio</th><th>Mínimo</th><th>Máximo</th><th>Duplicados</th><th>Total en BD</th></tr></thead>
+  <tr><td>Fácil (6 × 6, 18 iniciales)</td><td>150</td><td>1,05 ms</td><td>0,74 ms</td><td>3,82 ms</td><td>0</td><td>180</td></tr>
+  <tr><td>Normal (9 × 9, 36 iniciales)</td><td>150</td><td>6,43 ms</td><td>4,75 ms</td><td>13,60 ms</td><td>0</td><td>180</td></tr>
+  <tr><td>Difícil (9 × 9, 28 iniciales)</td><td>150</td><td>13,98 ms</td><td>7,59 ms</td><td>53,29 ms</td><td>0</td><td>180</td></tr>
+</table>
+<p>Total: 5,37 s de reloj y 3,82 s de CPU, aproximadamente el 71 % de un núcleo. Difícil tarda más porque, con menos casillas iniciales, cada conteo de soluciones explora un árbol de búsqueda más grande. El comando <code>verificar_sudokus</code> comprobó las <b>540 plantillas</b> de producción: todas tienen una sola solución y no repiten números (caso S1).</p>
+
+<h2>4.2 Validación de una jugada</h2>
+<p>La vista <code>api_accion</code> recibe <code>{numero, tipo, f, c, valor}</code> y delega en <code>servicios.procesar_accion</code>. El orden de las comprobaciones es deliberado:</p>
+<pre><span class="c"># juego/servicios.py (resumen)</span>
+with transaction.atomic():
+    partida = Partida.objects.select_for_update().get(pk=..., usuario=usuario)   <span class="c"># 404 si es ajena</span>
+    previa = partida.jugadas.filter(numero=numero).first()
+    if previa:                                     <span class="c"># 1. duplicado → misma respuesta guardada</span>
+        return 200, {**previa.respuesta, "duplicada": True}
+    cerrar_si_vencida(partida, ahora)              <span class="c"># 2. tiempo (con 2 s de gracia)</span>
+    if not partida.en_curso: return 409, ...       <span class="c"># 3. partida terminada</span>
+    if numero != siguiente_numero(partida): return 409, ...   <span class="c"># 4. secuencia</span>
+    <span class="c"># 5. reglas: rango (400), casilla inicial (400), comparación con la solución</span></pre>
+<ul>
+  <li><b>Bloqueo de fila:</b> <code>select_for_update()</code> serializa dos peticiones simultáneas de la misma partida. Por ejemplo, un doble clic que llega a dos trabajadores distintos de Gunicorn.</li>
+  <li><b>Idempotencia:</b> cada jugada lleva un número de secuencia y <code>UniqueConstraint(partida, numero)</code> impide aplicarla dos veces. La respuesta se guarda en el <code>Movimiento</code>, de modo que un reintento por caída de red recibe exactamente lo mismo.</li>
+  <li><b>Cierre único:</b> la transición a un estado final es un <code>UPDATE … WHERE estado = 'EN_CURSO'</code>. Si dos procesos intentan cerrar, solo uno modifica la fila, y el puntaje se guarda una sola vez.</li>
+  <li><b>La solución nunca sale del servidor</b> mientras la partida está en curso: <code>estado_publico()</code> solo la incluye al terminar, para mostrarla en gris.</li>
+</ul>
+
+<h2>4.3 Control del tiempo</h2>
+<p>El tiempo oficial es el del servidor:</p>
+<ul>
+  <li><b>Inicio:</b> al crear la partida se guardan <code>inicio_servidor</code> y <code>limite_segundos</code>.</li>
+  <li><b>Cada respuesta</b> incluye los segundos restantes calculados en el servidor; el navegador solo los muestra y cuenta hacia atrás entre respuestas.</li>
+  <li><b>Recarga:</b> recargar la página devuelve el mismo estado y el tiempo real; no se reinicia ni se crea otra partida (C09).</li>
+  <li><b>Gracia:</b> se aceptan jugadas hasta <b>2 segundos después del límite</b>, para no castigar la latencia; si esa jugada no completa el tablero, la partida cierra como <code>TIEMPO_AGOTADO</code>.</li>
+  <li><b>Cierre perezoso:</b> al consultar una partida, el historial, el perfil o la clasificación, Django marca como <code>TIEMPO_AGOTADO</code> las partidas vencidas. Así el tiempo sigue corriendo aunque el jugador cierre la pestaña. Existe además el comando opcional <code>cerrar_partidas_vencidas</code>.</li>
+</ul>
+
+<h2>4.4 Interfaz y sonido</h2>
+<p><b>Interfaz.</b> El JavaScript de la partida dibuja la cuadrícula y maneja los controles:</p>
+<ul>
+  <li>selección con clic, toque o flechas;</li>
+  <li>números con las teclas 1–9 o el teclado en pantalla;</li>
+  <li>notas con la tecla N o el botón de lápiz;</li>
+  <li>deshacer la última nota con Ctrl+Z.</li>
+</ul>
+<p>Cada jugada se envía con <code>fetch</code>, el token CSRF y el siguiente número de secuencia. Si la red falla, el navegador reintenta con el <b>mismo</b> número.</p>
+<p><b>Retroalimentación visual:</b></p>
+<ul>
+  <li>número correcto en azul con una animación breve;</li>
+  <li>casilla en rojo 0,5 s al equivocarse;</li>
+  <li>destello al completar una fila, columna o bloque;</li>
+  <li>brillo en la casilla revelada por una pista;</li>
+  <li>temporizador en naranja cuando quedan 30 s;</li>
+  <li>bloqueo de la cuadrícula al terminar.</li>
+</ul>
+<p><b>Sonido.</b> El motor de audio usa la Web Audio API:</p>
+<ul>
+  <li>volúmenes de música y de efectos por separado, más un botón de silencio;</li>
+  <li>las preferencias se guardan en el perfil (<code>POST /api/perfil/audio/</code>, prueba C12);</li>
+  <li>el audio empieza solo después de pulsar «Comenzar», por la política de reproducción automática de los navegadores.</li>
+</ul>
+<div class="alerta"><b>Pendiente del grupo:</b> agregar los 11 archivos de audio (8 efectos y 3 pistas de música por nivel) en <code>juego/static/juego/audio/</code> y completar su autor, fuente y licencia en <code>CREDITOS.md</code>. Mientras falten, el juego funciona en silencio.</div>
+
+<!-- ============================== 5 ============================== -->
+<h1>5. Infraestructura</h1>
+<h2>5.1 Dockerfile, línea por línea</h2>
+<pre>FROM python:3.12-slim                         <span class="c"># imagen base oficial: Debian mínimo + Python 3.12</span>
+ENV PYTHONDONTWRITEBYTECODE=1 \               <span class="c"># no escribir .pyc en la capa del contenedor</span>
+    PYTHONUNBUFFERED=1                        <span class="c"># logs sin búfer → llegan al instante a docker logs</span>
+WORKDIR /app                                  <span class="c"># carpeta de trabajo de las instrucciones siguientes</span>
+RUN adduser --disabled-password --gecos "" app   <span class="c"># usuario sin privilegios (sin contraseña)</span>
+COPY requirements.txt .                       <span class="c"># primero solo las dependencias…</span>
+RUN pip install --no-cache-dir -r requirements.txt   <span class="c"># …en su propia capa: se reutiliza si solo cambia el código</span>
+COPY . .                                      <span class="c"># el código (el .dockerignore excluye .env, venv y respaldos)</span>
+RUN mkdir -p /app/staticfiles &amp;&amp; chown -R app:app /app   <span class="c"># carpeta para collectstatic, del usuario app</span>
+USER app                                      <span class="c"># desde aquí el proceso NO corre como root</span>
+EXPOSE 8000                                   <span class="c"># documenta el puerto; no lo publica</span>
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000",
+     "--workers", "3", "--access-logfile", "-"]   <span class="c"># servidor WSGI de producción, 3 procesos</span></pre>
+<p><code>docker history</code> en producción muestra las capas resultantes:</p>
+<ul>
+  <li>la de <code>pip install</code> pesa 68,9 MB;</li>
+  <li>la del código, 467 kB;</li>
+  <li>la de <code>chown</code>, 475 kB.</li>
+</ul>
+<p>La imagen <code>proyecto-web</code> ocupa 261 MB en disco. Al actualizar solo el código, Docker reconstruye las capas a partir de <code>COPY . .</code> y reutiliza la de dependencias.</p>
+
+<h2>5.2 compose.yaml explicado</h2>
+<table>
+  <thead><tr><th>Bloque</th><th>Configuración</th><th>Por qué</th></tr></thead>
+  <tr><td><code>db</code></td><td><code>image: postgres:16</code>, <code>restart: unless-stopped</code>, variables <code>POSTGRES_*</code> desde <code>.env</code></td><td>Imagen oficial y reinicio automático tras un fallo o un reinicio de la VM</td></tr>
+  <tr><td></td><td><code>volumes: pgdata:/var/lib/postgresql/data</code></td><td>Los datos viven en un volumen con nombre, fuera de la capa del contenedor</td></tr>
+  <tr><td></td><td><code>networks: [backend]</code>, <b>sin <code>ports:</code></b></td><td>La base solo es visible para <code>web</code> dentro de la red interna</td></tr>
+  <tr><td></td><td><code>healthcheck: pg_isready</code> cada 10 s</td><td><code>web</code> espera a que la base acepte conexiones (<code>condition: service_healthy</code>)</td></tr>
+  <tr><td><code>web</code></td><td><code>build: .</code>, <code>env_file: .env</code></td><td>Imagen propia; configuración y secretos por variables de entorno</td></tr>
+  <tr><td></td><td><code>volumes: static:/app/staticfiles</code></td><td><code>collectstatic</code> escribe aquí y el proxy lo lee</td></tr>
+  <tr><td></td><td><code>networks: [backend, frontend]</code></td><td>Puente entre el proxy y la base</td></tr>
+  <tr><td></td><td><code>healthcheck</code> con Python sobre <code>/salud/</code> enviando la cabecera <code>Host</code> permitida</td><td><code>docker compose ps</code> muestra <i>healthy</i> solo si Django y PostgreSQL responden</td></tr>
+  <tr><td></td><td><code>deploy.resources.limits: cpus "1.0", memory 512M</code></td><td>cgroups impide que la aplicación agote la VM (comprobado: <code>NanoCpus=1000000000</code>, <code>Memory=536870912</code>)</td></tr>
+  <tr><td><code>proxy</code></td><td><code>image: caddy:2</code>, <code>ports: "80:80", "443:443"</code></td><td>Único servicio con puertos publicados</td></tr>
+  <tr><td></td><td><code>./Caddyfile:ro</code>, <code>static:/srv/static:ro</code>, <code>caddy_data</code>, <code>caddy_config</code></td><td>Configuración y estáticos en solo lectura; certificados persistentes, para no pedirlos de nuevo en cada reinicio</td></tr>
+  <tr><td><code>networks</code></td><td><code>frontend</code>, <code>backend: internal: true</code></td><td>La red interna no tiene ruta hacia fuera</td></tr>
+</table>
+
+<h2>5.3 Caddyfile</h2>
+<pre>{$DOMINIO} {                          <span class="c"># dominio desde la variable de entorno → certificado automático</span>
+    encode gzip                       <span class="c"># comprime respuestas de texto</span>
+    handle_path /static/* {           <span class="c"># /static/… se sirve desde el volumen, sin pasar por Django</span>
+        root * /srv/static
+        header Cache-Control "public, max-age=86400"
+        file_server
+    }
+    handle {                          <span class="c"># todo lo demás va a Gunicorn por la red frontend</span>
+        reverse_proxy web:8000        <span class="c"># "web" lo resuelve el DNS interno de Docker</span>
+    }
+}</pre>
+<p>Caddy obtiene el certificado de Let's Encrypt (desafío ACME por el puerto 80), lo renueva solo, y redirige HTTP a HTTPS con el código 308. En los logs del proxy aparece <code>certificate obtained successfully</code> para <code>grupo4sudokuuth.bid</code>.</p>
+
+<h2>5.4 Variables de entorno y configuración de Django</h2>
+<table>
+  <thead><tr><th>Variable</th><th>Valor en producción</th><th>Efecto</th></tr></thead>
+  <tr><td><code>DOMINIO</code></td><td>grupo4sudokuuth.bid</td><td>Sitio del Caddyfile</td></tr>
+  <tr><td><code>DJANGO_SECRET_KEY</code></td><td>aleatoria de 80 caracteres, generada con <code>openssl rand</code></td><td>Firma de sesiones y CSRF</td></tr>
+  <tr><td><code>DJANGO_DEBUG</code></td><td>0</td><td>Sin páginas de depuración; cookies seguras</td></tr>
+  <tr><td><code>DJANGO_ALLOWED_HOSTS</code> · <code>DJANGO_CSRF_TRUSTED_ORIGINS</code></td><td>grupo4sudokuuth.bid · https://grupo4sudokuuth.bid</td><td>Solo se atiende el dominio propio</td></tr>
+  <tr><td><code>DJANGO_HSTS_SECONDS</code></td><td>3600</td><td>El navegador recuerda usar HTTPS durante una hora</td></tr>
+  <tr><td><code>POSTGRES_*</code></td><td>base <code>sudoku</code>, contraseña aleatoria de 48 caracteres hexadecimales</td><td>Conexión de <code>web</code> a <code>db:5432</code></td></tr>
+</table>
+<ul>
+  <li><b>Fuera del repositorio:</b> el <code>.env</code> real tiene permisos 600 en el servidor y está en <code>.gitignore</code>; el repositorio solo contiene <code>.env.example</code>.</li>
+  <li><b>HTTPS detrás del proxy:</b> Django confía en la cabecera <code>X-Forwarded-Proto</code> del proxy (<code>SECURE_PROXY_SSL_HEADER</code>) y activa <code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_SECURE</code> y <code>SECURE_SSL_REDIRECT</code>.</li>
+  <li><b>Healthcheck:</b> <code>/salud/</code> está exento de la redirección para que funcione el chequeo interno por HTTP.</li>
+</ul>
+
+<!-- ============================== 6 ============================== -->
+<h1>6. Despliegue</h1>
+<h2>6.1 Servidor</h2>
+<p><b>Primer intento:</b> Oracle Cloud Free Tier, en la región Bogotá. La consola respondió «Out of capacity» para todas las formas de VM disponibles:</p>
+<ul>
+  <li>A1.Flex ARM, con 2 y con 1 OCPU;</li>
+  <li>AMD E4 y E5;</li>
+  <li>Intel Standard3.</li>
+</ul>
+<p>Una cuenta de prueba no puede crear recursos fuera de su región de origen, así que se usó <b>Azure for Students</b>, que da 100 USD de crédito sin tarjeta.</p>
+<p>La VM se creó desde Azure Cloud Shell con la CLI. Antes de lograrlo hubo tres obstáculos:</p>
+<ul>
+  <li>la política de la suscripción solo permite ciertas regiones (se eligió North Central US, la permitida más cercana a Honduras);</li>
+  <li>los proveedores <code>Microsoft.Compute</code> y <code>Microsoft.Network</code> no estaban registrados;</li>
+  <li>el tamaño B1s no tenía capacidad, por lo que se usó B2ats_v2.</li>
+</ul>
+<pre>az vm create -g rg-sudoku -l northcentralus -n sudoku-grupo4 --image Ubuntu2404 \
+  --size Standard_B2ats_v2 --admin-username azureuser --ssh-key-values "&lt;llave pública&gt;" \
+  --public-ip-sku Standard --nsg-rule SSH
+az vm open-port -g rg-sudoku -n sudoku-grupo4 --port 80,443 --priority 1010</pre>
+<p><b>Preparación de la VM:</b></p>
+<ul>
+  <li>2 GB de swap, porque la VM tiene 1 GB de RAM;</li>
+  <li>Docker Engine 29.10.1 instalado desde el repositorio oficial de Docker;</li>
+  <li>usuario <code>azureuser</code> (no root) en el grupo <code>docker</code>;</li>
+  <li>acceso solo por llave SSH (<code>PasswordAuthentication no</code>, <code>PermitRootLogin no</code>);</li>
+  <li><code>ufw</code> activo con 22, 80 y 443, igual que el grupo de seguridad de Azure.</li>
+</ul>
+
+<h2>6.2 Dominio y HTTPS</h2>
+<ul>
+  <li><b>Dominio:</b> <code>grupo4sudokuuth.bid</code> se registró en Cloudflare, con un registro <b>A</b> hacia la IP pública 130.131.38.116.</li>
+  <li><b>Modo «solo DNS»:</b> el tráfico llega directo a la VM y Caddy obtiene su propio certificado.</li>
+  <li><b>Certificado comprobado:</b> lo emitió Let's Encrypt (YE1) y vence el 6 de marzo de 2027; Caddy lo renueva solo.</li>
+  <li><b>Respuestas:</b> <code>http://</code> responde 308 hacia <code>https://</code>, y las respuestas incluyen <code>Strict-Transport-Security: max-age=3600</code>.</li>
+</ul>
+
+<h2>6.3 Evidencias de los 16 pasos</h2>
+<table>
+  <thead><tr><th>N.º</th><th>Paso</th><th>Evidencia en producción</th></tr></thead>
+  <tr><td>1</td><td>Construir la imagen</td><td><code>docker compose build web</code> → <code>Image proyecto-web Built</code></td></tr>
+  <tr><td>2</td><td>Ejecutar con Compose</td><td><code>docker compose ps</code>: db <i>healthy</i>, web <i>healthy</i>, proxy <i>Up</i></td></tr>
+  <tr><td>3</td><td>Redes internas y puertos</td><td><code>docker network ls</code>: <code>proyecto_frontend</code>, <code>proyecto_backend</code> (Internal: true); en el host solo escuchan 22, 80 y 443</td></tr>
+  <tr><td>4</td><td>Volúmenes</td><td><code>docker volume ls</code>: <code>proyecto_pgdata</code>, <code>proyecto_static</code>, <code>proyecto_caddy_data</code>, <code>proyecto_caddy_config</code></td></tr>
+  <tr><td>5</td><td>Variables de entorno</td><td><code>.env</code> creado en el servidor desde <code>.env.example</code>, con secretos aleatorios y permisos 600</td></tr>
+  <tr><td>6</td><td>Migraciones y estáticos</td><td><code>migrate</code> aplicó todas las migraciones; <code>collectstatic</code>: «131 static files copied»</td></tr>
+  <tr><td>7</td><td>Servidor Linux</td><td>Ubuntu 24.04.5, usuario no root, llave SSH, Docker oficial, <code>ufw</code> 22/80/443</td></tr>
+  <tr><td>8</td><td>HTTPS, DEBUG y hosts</td><td>Certificado válido, <code>DJANGO_DEBUG=0</code>. <code>check --deploy</code> solo deja W005 y W021, advertencias opcionales de HSTS (subdominios y lista de precarga) que se dejaron así a propósito</td></tr>
+  <tr><td>9</td><td>Secretos fuera del repositorio</td><td><code>.gitignore</code> incluye <code>.env</code> y <code>.env.*</code>; en el repositorio solo está <code>.env.example</code></td></tr>
+  <tr><td>10</td><td>PostgreSQL sin exposición</td><td>Servicio <code>db</code> sin <code>ports:</code>; desde fuera, el puerto 5432 no responde</td></tr>
+  <tr><td>11</td><td>Acceso desde otra red</td><td>Acceso verificado desde una red residencial en Honduras, distinta de la de Azure. <span class="pend">Pendiente: captura con el candado desde datos móviles.</span></td></tr>
+  <tr><td>12</td><td>Logs</td><td><code>docker compose logs web</code> (acceso de Gunicorn) y <code>logs proxy</code> (obtención del certificado)</td></tr>
+  <tr><td>13</td><td>Detener, iniciar y reiniciar</td><td><code>stop web</code> → <code>/salud/</code> 502; <code>start web</code> → 200; <code>restart web</code> → 200</td></tr>
+  <tr><td>14</td><td>Actualizar conservando datos</td><td><code>git pull</code> (237f14c → 9c2e3bd), <code>build</code>, <code>up -d web</code>, <code>migrate</code>: 2 usuarios, 540 plantillas y la partida existente se conservaron</td></tr>
+  <tr><td>15</td><td>Respaldo y recuperación</td><td>Ver la sección 7.5</td></tr>
+  <tr><td>16</td><td>Persistencia al recrear</td><td><code>docker compose down</code> (sin <code>-v</code>) eliminó contenedores y redes, pero no los volúmenes; tras <code>up -d</code>, los mismos datos</td></tr>
+</table>
+
+<!-- ============================== 7 ============================== -->
+<h1>7. Administración y recursos</h1>
+<h2>7.1 Evidencias de arquitectura</h2>
+<table>
+  <thead><tr><th>Evidencia</th><th>Resultado</th><th>Explicación</th></tr></thead>
+  <tr><td><code>uname -m</code> · <code>lscpu</code></td><td>x86_64 · AMD EPYC 7763 64-Core · 2 CPU · hipervisor Microsoft</td><td>La VM ve 2 vCPU asignadas por Hyper-V, no los 64 núcleos del procesador físico</td></tr>
+  <tr><td><code>free -h</code></td><td>887 MiB de RAM; 2,0 GiB de swap</td><td>Parte de la RAM la reserva el hipervisor y el kernel; el swap evita que una construcción o un pico agote la memoria</td></tr>
+  <tr><td><code>df -h</code></td><td>29 GB de disco, 5,6 GB usados (20 %)</td><td>Imágenes: web 261 MB, postgres:16 667 MB, caddy:2 92 MB</td></tr>
+  <tr><td><code>uname -r</code> en el host y en <code>web</code></td><td>7.0.0-1020-azure en ambos</td><td>Los contenedores <b>comparten el kernel</b> de la VM; no son máquinas virtuales</td></tr>
+  <tr><td><code>docker images</code> · <code>ps</code> · <code>history</code></td><td>3 imágenes, 3 contenedores, 10 capas en la imagen web</td><td>La imagen es una plantilla de solo lectura; el contenedor es una instancia con una capa de escritura propia; la VM tiene su propio kernel sobre el hipervisor</td></tr>
+  <tr><td><code>docker compose top web</code> · <code>ps aux | grep gunicorn</code></td><td>4 procesos: 1 maestro y 3 trabajadores, visibles desde el host</td><td>Son procesos normales del host, aislados con namespaces. Aparecen con el usuario <code>azureuser</code> porque el usuario <code>app</code> del contenedor tiene el mismo UID 1000</td></tr>
+  <tr><td><code>docker network inspect</code></td><td><code>backend</code>: Internal true; contenedores web y db</td><td>La base no tiene ruta hacia ni desde internet</td></tr>
+  <tr><td><code>docker stats</code> en reposo</td><td>web 0,01 % de CPU y 131 MiB de 512 MiB; db 0,00 % y 45 MiB; proxy 0,00 % y 27 MiB</td><td>En reposo la aplicación casi no consume CPU; la memoria es la de los 3 procesos de Python cargados</td></tr>
+  <tr><td>Límites</td><td><code>NanoCpus=1000000000</code>, <code>Memory=536870912</code></td><td>cgroups limita web a 1 CPU y 512 MB, y <code>docker stats</code> muestra 512 MiB como LIMIT</td></tr>
+</table>
+
+<h2>7.2 Prueba de carga</h2>
+<p>Se ejecutó <code>scripts/prueba_carga.sh</code> desde una computadora en Honduras, fuera del servidor, usando ApacheBench 2.3 dentro del contenedor oficial <code>httpd:2</code>. La prueba fueron 300 solicitudes por corrida a <code>/clasificacion/?nivel=facil</code>, por HTTPS y sin keep-alive: cada solicitud abre su propia conexión TLS. Al mismo tiempo, <code>scripts/monitorear.sh</code> tomó 49 muestras de <code>docker stats</code>, una cada 2 s.</p>
+<table>
+  <thead><tr><th>Concurrencia</th><th>Corrida</th><th>Solicitudes/s</th><th>Tiempo medio (ms)</th><th>Fallidas</th></tr></thead>
+  <tr><td>10</td><td>1</td><td>37,57</td><td>266,2</td><td>0</td></tr>
+  <tr><td>10</td><td>2</td><td>37,04</td><td>270,0</td><td>0</td></tr>
+  <tr><td>10</td><td>3</td><td>37,09</td><td>269,6</td><td>0</td></tr>
+  <tr><td>20</td><td>1</td><td>8,33</td><td>2400,2</td><td>0</td></tr>
+  <tr><td>20</td><td>2</td><td>68,76</td><td>290,9</td><td>0</td></tr>
+  <tr><td>20</td><td>3</td><td>70,06</td><td>285,5</td><td>0</td></tr>
+</table>
+<table>
+  <thead><tr><th>Contenedor</th><th>CPU pico</th><th>Memoria pico</th></tr></thead>
+  <tr><td>web</td><td>68 % (límite de 100 %)</td><td>145 MiB de 512 MiB</td></tr>
+  <tr><td>db</td><td>9 %</td><td>39 MiB</td></tr>
+  <tr><td>proxy</td><td>19 %</td><td>22 MiB</td></tr>
+</table>
+<p><b>Interpretación.</b> Según <code>ab</code>, abrir la conexión (TCP + TLS) tarda unos 160 ms y esperar la respuesta unos 100 ms. Ambos tiempos incluyen la ida y vuelta de la red Honduras–Chicago, de unos 80 ms. El tiempo de cada solicitud lo domina la red, no el servidor.</p>
+<ul>
+  <li>Con 10 clientes simultáneos: 10 ÷ 0,27 s ≈ 37 solicitudes/s.</li>
+  <li>Al duplicar a 20 clientes, el rendimiento casi se duplica (unas 70 solicitudes/s) con el mismo tiempo por solicitud. Eso confirma que el servidor todavía no estaba saturado.</li>
+  <li>El contenedor web llegó al 68 % de su límite de 1 CPU: los 3 trabajadores de Gunicorn tienen margen. La segunda vCPU de la VM queda para PostgreSQL, Caddy y el sistema.</li>
+</ul>
+<p><b>Corrida con 20 clientes n.º 1.</b> El 2 % de las solicitudes tardó unos 32 s, y todo ese tiempo fue de <i>conexión</i>: el procesamiento máximo fue de 188 ms. Unos 32 s coinciden con los reintentos de SYN de TCP (1 + 2 + 4 + 8 + 16 s). Algunos paquetes de apertura de conexión se perdieron en la red al inicio de la ráfaga. El kernel del servidor no registró avisos de <i>SYN flooding</i>, y las corridas 2 y 3 no repitieron el problema.</p>
+
+<h2>7.3 Generación frente a juego (caso S6)</h2>
+<p>Con <code>scripts/monitorear.sh</code> registrando <code>docker stats</code> se ejecutó <code>generar_sudokus --cantidad 150</code> (450 tableros).</p>
+<ul>
+  <li><b>Generación:</b> la CPU del contenedor web pasó de 0,01 % en reposo a un pico de <b>78,8 %</b>, durante 5,4 s. La generación es un solo proceso de Python que consume un núcleo, y el límite de 1 CPU lo contiene.</li>
+  <li><b>Juego:</b> servir partidas y la clasificación consume poca CPU por solicitud; con 20 clientes simultáneos, web llegó al 68 %.</li>
+</ul>
+<p>Por eso la generación se hace con un comando aparte, en un momento elegido, y no cuando un jugador inicia una partida.</p>
+
+<h2>7.4 Fallo controlado: base de datos detenida</h2>
+<table>
+  <thead><tr><th>Etapa</th><th>Evidencia</th></tr></thead>
+  <tr><td>Estado normal</td><td><code>docker compose ps</code>: los tres servicios activos; <code>/salud/</code> → 200 en 50 ms</td></tr>
+  <tr><td>Fallo</td><td><code>docker compose stop db</code></td></tr>
+  <tr><td>Síntoma</td><td><code>/salud/</code> → <b>503</b>; <code>/clasificacion/</code> → <b>500</b></td></tr>
+  <tr><td>Evidencia</td><td><code>docker compose ps</code>: <code>db Exited (0)</code>; <code>docker compose logs web</code>: <code>OperationalError: failed to resolve host 'db'</code></td></tr>
+  <tr><td>Causa</td><td>El contenedor de la base está detenido. Docker retira su nombre del DNS interno y web no puede conectarse a <code>db:5432</code></td></tr>
+  <tr><td>Corrección</td><td><code>docker compose start db</code> y esperar a que <code>pg_isready</code> responda</td></tr>
+  <tr><td>Verificación</td><td><code>/salud/</code> → 200 en 68 ms; <code>docker compose ps</code> vuelve a <i>healthy</i></td></tr>
+</table>
+<p>El endpoint <code>/salud/</code> distingue «la aplicación está viva pero la base no responde» (503) de un error de la aplicación. En el paso 13, con <code>web</code> detenido, el proxy respondió 502 (Bad Gateway): son dos síntomas distintos para dos causas distintas.</p>
+
+<h2>7.5 Actualización, respaldo y recuperación</h2>
+<p><b>Actualización.</b> Se desplegó un cambio real del repositorio (commit 9c2e3bd) con <code>git pull</code>, <code>docker compose build web</code>, <code>docker compose up -d web</code> y <code>migrate</code>. Los conteos antes y después fueron idénticos: 2 usuarios, 540 plantillas y las partidas existentes. Los datos viven en el volumen <code>pgdata</code>, no en el contenedor que se reemplazó.</p>
+<p><b>Respaldo y recuperación (C17):</b></p>
+<ol>
+  <li>Existían los usuarios <code>admin_grupo4</code>, <code>prueba</code> y <code>dato_respaldo</code>.</li>
+  <li><code>scripts/respaldar.sh</code> generó <code>respaldo_2026-12-06_0145.dump</code> (56 KB, <code>pg_dump -Fc</code>).</li>
+  <li>El respaldo se copió <b>fuera del servidor</b> con <code>scp</code>.</li>
+  <li>Se borró <code>dato_respaldo</code>, simulando la pérdida de datos.</li>
+  <li><code>scripts/restaurar.sh</code> detuvo web, ejecutó <code>pg_restore --clean --if-exists</code> y volvió a iniciar web.</li>
+  <li>El usuario <code>dato_respaldo</code> volvió y <code>/salud/</code> respondió 200.</li>
+</ol>
+<pre>Antes del respaldo, usuarios: ['admin_grupo4', 'prueba', 'dato_respaldo']
+Respaldo creado: respaldos/respaldo_2026-12-06_0145.dump (56K)
+Después de borrar:    ['admin_grupo4', 'prueba']
+Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
+
+<!-- ============================== 8 ============================== -->
+<h1>8. Pruebas</h1>
+<h2>8.1 Pruebas automatizadas</h2>
+<p>El repositorio tiene <b>35 pruebas</b> con el framework de Django. Se ejecutaron <b>dentro del contenedor web de producción</b>, contra PostgreSQL, con <code>docker compose exec web python manage.py test</code>: «Ran 35 tests in 2.767s · OK». Cubren:</p>
+<ul>
+  <li><b>Algoritmos:</b> unicidad de plantillas (S1), conteo que se detiene en 2, permutación de dígitos, huella única, generación y verificación.</li>
+  <li><b>Reglas:</b> número correcto e incorrecto (S3), casilla inicial (S2), fuera de rango (S4), superar errores (S5), conflictos por nivel y pistas limitadas.</li>
+  <li><b>Puntaje:</b> el ejemplo de la ficha (1968), pistas, multiplicador, mínimo y redondeo; victoria con puntaje del servidor (C04, C08).</li>
+  <li><b>Tiempo:</b> tiempo agotado (C07), margen de gracia, recarga sin reinicio (C09) y cierre perezoso.</li>
+  <li><b>Robustez:</b> bloqueo tras el final (C06), jugada duplicada y cierre idempotente (C10), secuencia usada o fuera de orden, y una sola partida en curso.</li>
+  <li><b>Usuarios:</b> registro válido e inválido (C01), cierre por POST (C02), privacidad 404 (C03), API sin sesión 401, clasificación con desempate (C11), estadísticas, preferencias de audio (C12) y salud.</li>
+</ul>
+
+<h2>8.2 Casos del juego</h2>
+<table>
+  <thead><tr><th>ID</th><th>Caso</th><th>Esperado</th><th>Obtenido en producción</th></tr></thead>
+  <tr><td>S1</td><td>Verificar cada plantilla</td><td>Una solución, sin repeticiones</td><td class="ok">540 plantillas correctas (<code>verificar_sudokus</code>)</td></tr>
+  <tr><td>S2</td><td>Modificar una casilla inicial</td><td>Rechazado</td><td class="ok">HTTP 400 <code>casilla_inicial</code></td></tr>
+  <tr><td>S3</td><td>Número incorrecto</td><td>Rechazado, +1 error</td><td class="ok">HTTP 200 <code>incorrecto</code>, errores = 1</td></tr>
+  <tr><td>S4</td><td>Ingresar 7 en 6 × 6</td><td>400</td><td class="ok">HTTP 400 <code>fuera_de_rango</code></td></tr>
+  <tr><td>S5</td><td>Superar los errores</td><td>PERDIDA</td><td class="ok">Prueba automatizada <code>test_s5_…</code></td></tr>
+  <tr><td>S6</td><td>Generación con docker stats</td><td>Pico documentado</td><td class="ok">78,8 % de CPU, 450 tableros en 5,4 s</td></tr>
+</table>
+
+<h2>8.3 Pruebas comunes (formato de la sección 8.2 del enunciado)</h2>
+<table>
+  <thead><tr><th>ID</th><th>Procedimiento</th><th>Esperado</th><th>Obtenido</th><th>Corrección</th></tr></thead>
+  <tr><td>C01</td><td>Registro válido, repetido y con contraseña débil</td><td>Cuenta creada; errores claros</td><td class="ok">Correcto (pruebas automatizadas)</td><td>—</td></tr>
+  <tr><td>C02</td><td>Iniciar y cerrar sesión, abrir /jugar/</td><td>Redirige al inicio de sesión</td><td class="ok">Correcto; GET a logout responde 405</td><td>—</td></tr>
+  <tr><td>C03</td><td>Abrir la partida de otro usuario</td><td>404</td><td class="ok">Producción: página 404 y API 404</td><td>—</td></tr>
+  <tr><td>C04</td><td>Partida completa en Fácil</td><td>Resultado y puntaje correctos</td><td class="ok">Producción: GANADA, 1360 puntos</td><td>—</td></tr>
+  <tr><td>C05</td><td>Comparar los tres niveles</td><td>Coinciden con la ficha</td><td class="ok">Parámetros de <code>niveles.py</code> = tabla 2.2</td><td>—</td></tr>
+  <tr><td>C06</td><td>Forzar victoria y derrota</td><td>Estado final y bloqueo</td><td class="ok">Producción: jugada tras el final → 409</td><td>—</td></tr>
+  <tr><td>C07</td><td>Dejar correr el tiempo</td><td>TIEMPO_AGOTADO, 0</td><td class="ok">Prueba automatizada</td><td>—</td></tr>
+  <tr><td>C08</td><td>Comparar con el cálculo manual</td><td>Iguales</td><td class="ok">(1200 + 360 − 100 − 100) × 1.0 = 1360 = guardado</td><td>—</td></tr>
+  <tr><td>C09</td><td>Recargar a mitad de partida</td><td>Mismo estado y tiempo</td><td class="ok">Prueba automatizada</td><td>—</td></tr>
+  <tr><td>C10</td><td>Repetir la jugada o el cierre</td><td>No se duplica</td><td class="ok">Producción: 200 con <code>"duplicada": true</code>; la pista no se cuenta dos veces</td><td>—</td></tr>
+  <tr><td>C11</td><td>Varias partidas en distintos niveles</td><td>Listados separados</td><td class="ok">Prueba automatizada (uno por usuario, desempate)</td><td>—</td></tr>
+  <tr><td>C12</td><td>Silenciar, ajustar volúmenes, recargar</td><td>Preferencias conservadas</td><td>Guardado verificado (prueba automatizada). <span class="pend">Falta demostrar con los archivos de audio.</span></td><td>Agregar audio</td></tr>
+  <tr><td>C13</td><td>Escritorio y teléfono</td><td>Interfaz usable</td><td>360 px sin desplazamiento horizontal (verificado en local). <span class="pend">Falta captura desde un teléfono real.</span></td><td>—</td></tr>
+  <tr><td>C14</td><td>Dos usuarios simultáneos</td><td>Partidas separadas</td><td><span class="pend">Pendiente: demostración del grupo en dos dispositivos.</span></td><td>—</td></tr>
+  <tr><td>C15</td><td><code>down</code> y <code>up -d</code></td><td>Los datos siguen</td><td class="ok">Producción: conteos idénticos</td><td>—</td></tr>
+  <tr><td>C16</td><td>Otra red; probar http://</td><td>Candado; 308 a HTTPS</td><td class="ok">308 → HTTPS, certificado válido. <span class="pend">Falta captura desde datos móviles.</span></td><td>—</td></tr>
+  <tr><td>C17</td><td>Respaldo y recuperación</td><td>El dato vuelve</td><td class="ok">Producción: el usuario volvió</td><td>—</td></tr>
+</table>
+<div class="nota">Una prueba de demostración devolvió 409 por secuencia fuera de orden. El error estaba en el script de prueba, no en el servidor: un rechazo 400 no consume número de secuencia y el script lo incrementaba igual. Se corrigió el script y se repitió la partida con los resultados de esta tabla.</div>
+
+<!-- ============================== 9 ============================== -->
+<h1>9. Conclusiones técnicas</h1>
+<ul>
+  <li><b>Un contenedor es un proceso, no una máquina.</b> El kernel visto desde el contenedor (7.0.0-1020-azure) es el mismo del host, y los trabajadores de Gunicorn aparecen en <code>ps</code> del host como procesos normales. El aislamiento lo dan los namespaces; el límite de 1 CPU y 512 MB lo aplica cgroups, y se ve en <code>docker inspect</code> y en la columna LIMIT de <code>docker stats</code>.</li>
+  <li><b>La VM tampoco es el hardware.</b> <code>lscpu</code> reporta un AMD EPYC de 64 núcleos, pero solo 2 vCPU asignadas por el hipervisor de Microsoft. Las 887 MiB de RAM visibles son las que el hipervisor entrega, menos lo que reserva el kernel.</li>
+  <li><b>El cuello de botella depende de dónde se mida.</b> En la prueba de carga el servidor tenía margen (68 % de un núcleo) y el límite era la latencia de red y el costo de abrir una conexión TLS por solicitud. Duplicar la concurrencia duplicó el rendimiento. En cambio, la generación de tableros sí consume un núcleo completo: por eso es un comando aparte y no parte de una solicitud web.</li>
+  <li><b>La persistencia es una decisión de arquitectura.</b> Actualizar la imagen, recrear contenedores con <code>down</code>/<code>up</code> y restaurar un respaldo no perdieron datos, porque PostgreSQL escribe en el volumen <code>pgdata</code> y no en la capa del contenedor.</li>
+  <li><b>La seguridad está en lo que no se expone.</b> La base no publica puertos y vive en una red interna, porque Docker abre en iptables lo que se publica aunque <code>ufw</code> no lo permita. Los secretos viven en <code>.env</code> en el servidor, y el certificado y la redirección a HTTPS los gestiona el proxy.</li>
+  <li><b>La lógica del servidor resiste la red real.</b> Números de secuencia, restricciones únicas, bloqueo de fila y una sola transición de cierre hacen que un doble clic, un reintento o dos procesos simultáneos no dupliquen jugadas ni puntajes.</li>
+  <li><b>Lección de operación.</b> El primer proveedor elegido (Oracle Free Tier) no tenía capacidad en la región. Documentar el error real (<code>az monitor activity-log</code>) y conocer alternativas fue tan importante como el código.</li>
+</ul>
+
+<!-- ============================== 10 ============================== -->
+<h1>10. Bibliografía</h1>
+<ul>
+  <li>Django Software Foundation. <i>Deployment checklist</i> (Django 5.2). https://docs.djangoproject.com/es/5.2/howto/deployment/checklist/</li>
+  <li>Django Software Foundation. <i>How to use Django with Gunicorn</i>. https://docs.djangoproject.com/es/5.2/howto/deployment/wsgi/gunicorn/</li>
+  <li>Django Software Foundation. <i>Database transactions</i> y <i>select_for_update</i>. https://docs.djangoproject.com/es/5.2/topics/db/transactions/</li>
+  <li>Docker Inc. <i>Docker Compose reference</i>. https://docs.docker.com/compose/</li>
+  <li>Docker Inc. <i>Install Docker Engine on Ubuntu</i>. https://docs.docker.com/engine/install/ubuntu/</li>
+  <li>Docker Inc. <i>Packet filtering and firewalls</i>. https://docs.docker.com/engine/network/packet-filtering-firewalls/</li>
+  <li>Caddy. <i>Reverse proxy quick-start</i> y <i>Automatic HTTPS</i>. https://caddyserver.com/docs/</li>
+  <li>The PostgreSQL Global Development Group. <i>pg_dump</i> y <i>pg_restore</i> (PostgreSQL 16). https://www.postgresql.org/docs/16/app-pgdump.html</li>
+  <li>Docker Hub. <i>postgres</i> (imagen oficial). https://hub.docker.com/_/postgres</li>
+  <li>Apache Software Foundation. <i>ab — Apache HTTP server benchmarking tool</i>. https://httpd.apache.org/docs/2.4/programs/ab.html</li>
+  <li>Microsoft. <i>Azure for Students</i> y <i>az vm create</i>. https://learn.microsoft.com/cli/azure/vm</li>
+  <li>MDN Web Docs. <i>Autoplay guide for media and Web Audio APIs</i>. https://developer.mozilla.org/es/docs/Web/Media/Guides/Autoplay</li>
+  <li>Knuth, D. E. (2000). <i>Dancing Links</i>. Referencia sobre búsqueda con retroceso para problemas de cobertura exacta como el Sudoku.</li>
+  <li>Lagos Mendoza, R. E. <i>Proyecto 4: Sudoku: completar la cuadrícula sin repetir números</i>. Enunciado del proyecto, Arquitectura de Computadoras.</li>
+</ul>
+
+<!-- ============================== ANEXOS ============================== -->
+<h1>Anexo A · Bitácora de uso de inteligencia artificial</h1>
+<p>Herramienta: <b>Claude Code</b> (Anthropic). Cada integrante debe comprender y poder explicar el código entregado. La bitácora completa se mantiene en <code>docs/bitacora-ia.md</code>.</p>
+<table>
+  <thead><tr><th>Fecha</th><th>Consulta</th><th>Recomendación</th><th>Decisión</th><th>Verificación</th></tr></thead>
+  <tr><td>2026-10-07</td><td>Estructura del repositorio a partir del enunciado</td><td>Estructura de la sección 11.1</td><td>Incorporada</td><td><code>manage.py check</code></td></tr>
+  <tr><td>2026-10-07</td><td>Generar Sudokus con solución única rápidamente</td><td>Backtracking con mínimos candidatos y máscaras de bits; excavación contando hasta 2</td><td>Incorporada</td><td><code>test_s1_…</code>, <code>verificar_sudokus</code></td></tr>
+  <tr><td>2026-10-07</td><td>Evitar jugadas o puntajes duplicados</td><td>Número de secuencia, restricción única, respuesta guardada, <code>select_for_update</code></td><td>Incorporada con cambios: un número reutilizado con otra jugada responde 409</td><td><code>test_c10_…</code></td></tr>
+  <tr><td>2026-10-07</td><td>Guardar el puntaje una sola vez</td><td><code>UPDATE … WHERE estado='EN_CURSO'</code></td><td>Incorporada</td><td><code>test_c10_cierre_idempotente</code></td></tr>
+  <tr><td>2026-10-07</td><td>Tiempo si el usuario cierra la pestaña</td><td>Tiempo del servidor, 2 s de gracia, cierre perezoso</td><td>Incorporada</td><td><code>test_c07_…</code>, cierre perezoso</td></tr>
+  <tr><td>2026-10-07</td><td>Interpretar «se supera el número de errores»</td><td>Se pierde con permitidos + 1</td><td>Incorporada y documentada</td><td><code>test_s5_…</code></td></tr>
+  <tr><td>2026-10-07</td><td>Variedad sin generar más tableros</td><td>Permutar dígitos con una semilla</td><td>Incorporada</td><td><code>test_permutar_…</code></td></tr>
+  <tr><td>2026-10-07</td><td>Generar audio por síntesis</td><td>Script en Python</td><td><b>Descartada</b>: el grupo agrega sus sonidos</td><td><code>CREDITOS.md</code></td></tr>
+  <tr><td>2026-12-05</td><td>Proveedor gratuito de VM</td><td>Oracle Free Tier o Azure for Students</td><td>Oracle descartado (sin capacidad en Bogotá); se usó Azure</td><td>VM creada</td></tr>
+  <tr><td>2026-12-05</td><td><code>az vm create</code> fallaba sin mensaje claro</td><td>Leer <code>activity-log</code>; registrar proveedores; región y tamaño permitidos</td><td>Incorporada</td><td>VM en ejecución</td></tr>
+  <tr><td>2026-12-05</td><td>Cloudflare con proxy o solo DNS</td><td>Solo DNS, para que Caddy emita su certificado</td><td>Incorporada</td><td>Let's Encrypt, 308</td></tr>
+  <tr><td>2026-12-05</td><td>Prueba de carga sin ApacheBench en Windows</td><td><code>ab</code> dentro del contenedor <code>httpd:2</code></td><td>Incorporada</td><td>6 corridas registradas</td></tr>
+  <tr><td>2026-12-05</td><td>Corrida con solicitudes de 32 s</td><td>Revisar los tiempos de conexión de <code>ab</code></td><td>Documentada (reintentos de SYN)</td><td>Procesamiento máximo 188 ms</td></tr>
+</table>
+
+<h1>Anexo B · Créditos de recursos</h1>
+<table>
+  <thead><tr><th>Recurso</th><th>Autor</th><th>Fuente</th><th>Licencia</th></tr></thead>
+  <tr><td>Tipografía Shippori Mincho B1</td><td>FONTDASU</td><td>Google Fonts</td><td>SIL Open Font License 1.1</td></tr>
+  <tr><td>Tipografía Zen Kaku Gothic New</td><td>Yoshimichi Ohira</td><td>Google Fonts</td><td>SIL Open Font License 1.1</td></tr>
+  <tr><td>Imágenes base: python:3.12-slim, postgres:16, caddy:2</td><td>Docker Official Images</td><td>Docker Hub</td><td>Licencias de cada proyecto (PSF, PostgreSQL, Apache 2.0)</td></tr>
+  <tr><td>Efectos de sonido y música (11 archivos)</td><td colspan="3"><span class="pend">Pendiente del grupo: completar en <code>CREDITOS.md</code> al agregar los archivos.</span></td></tr>
+</table>
+
+<h1>Anexo C · Organización del grupo</h1>
+<p>Los roles organizan el trabajo, pero cada integrante debe comprender todo el sistema. En la presentación cada integrante expone 2 diapositivas (Yolanda, 3) y en la defensa realiza una tarea en vivo.</p>
+<table>
+  <thead><tr><th>Integrante</th><th>Cuenta</th><th>Rol</th><th>Parte que expone y defiende</th></tr></thead>
+  <tr><td>José Benkay Zelaya Ham</td><td>202410010191</td><td>Coordinación e integración</td><td>Portada, proyecto y arquitectura; repositorio y despliegue</td></tr>
+  <tr><td>Jesús Andrés Herrera Velásquez</td><td>202010010221</td><td>Calidad (reglas)</td><td>Niveles y puntaje</td></tr>
+  <tr><td>Dilber Alexander Betanco Ordóñez</td><td>202410110206</td><td>Backend Django</td><td>Estructura del proyecto y modelo de datos</td></tr>
+  <tr><td>Alex Eduardo Moreno Ortez</td><td>202330110123</td><td>Backend (algoritmos)</td><td>Generación de tableros y comando de administración</td></tr>
+  <tr><td>Noé Rafael Banegas Núñez</td><td>202410110014</td><td>Backend (API)</td><td>Flujo de una jugada e idempotencia</td></tr>
+  <tr><td>Erika Patricia Lagos</td><td>201910110345</td><td>Frontend y audio</td><td>Pantalla de juego, historial y clasificación</td></tr>
+  <tr><td>Ruth Lizeth Palacios Ordóñez</td><td>202410110195</td><td>Infraestructura (DevOps)</td><td>Docker, Compose y despliegue</td></tr>
+  <tr><td>Yolanda Isamary Godoy Sierra</td><td>202410110402</td><td>Calidad y documentación</td><td>Pruebas, administración y conclusiones</td></tr>
+</table>
+<div class="nota">El enunciado indica grupos de 3 a 5 integrantes; este grupo tiene 8, según la conformación autorizada en clase. El enunciado pide además que el repositorio muestre commits de todos los integrantes.</div>
+
+<script>
+  // Si existe el logo, se muestra en la portada
+  const img = new Image();
+  img.onload = () => { const d = document.getElementById('logo'); d.className = 'logo'; d.innerHTML = ''; d.appendChild(img); };
+  img.src = 'logo-uth.png';
+</script>
+</body>
+</html>

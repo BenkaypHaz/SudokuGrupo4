@@ -15,6 +15,15 @@ Anexo del informe técnico (sección 9 del enunciado). Herramienta usada: **Clau
 | 2026-10-07 | Generar el audio por síntesis | Script en Python puro | **Descartada**: el grupo agregará sus propios sonidos | `CREDITOS.md` lista los archivos esperados |
 | 2026-10-07 | Scripts de respaldo y restauración | `pg_dump -Fc` / `pg_restore --clean --if-exists` leyendo las variables dentro del contenedor | Incorporada | Prueba local: usuario borrado tras el respaldo reapareció al restaurar |
 
+| 2026-12-05 | Validar el proyecto contra el enunciado y preparar la presentación | Presentación de 19 diapositivas repartida entre 8 expositores; se detectó que faltaba el despliegue | Incorporada | Revisión contra la lista final (sección 14) |
+| 2026-12-05 | ¿Qué proveedor gratuito usar para la VM? | Oracle Cloud Free Tier (A1 ARM) o Azure for Students | Oracle **descartado**: sin capacidad en Bogotá para ninguna forma de VM. Se usó Azure for Students | VM `sudoku-grupo4` creada con `az vm create` |
+| 2026-12-05 | `az vm create` fallaba sin mensaje claro | Leer el error real con `az monitor activity-log`; registrar proveedores `Microsoft.Compute`/`Microsoft.Network`, usar una región permitida por la política de estudiante y un tamaño con capacidad (B2ats_v2) | Incorporada | VM en ejecución en North Central US |
+| 2026-12-05 | ¿Cloudflare con proxy (nube naranja) o solo DNS? | Solo DNS, para que Caddy obtenga su propio certificado de Let's Encrypt | Incorporada | Certificado emitido por Let's Encrypt; HTTP 308 → HTTPS |
+| 2026-12-05 | Preparar la VM de 1 GB | 2 GB de swap, Docker del repositorio oficial, `ufw` con 22/80/443, `PermitRootLogin no` | Incorporada | `evidencias.sh`, `sshd -T`, `ufw status` |
+| 2026-12-05 | Prueba de carga desde Windows sin ApacheBench | Ejecutar `ab` dentro del contenedor oficial `httpd:2` | Incorporada | Seis corridas en `docs/evidencias/2026-12-06_azure/carga_ab/` |
+| 2026-12-05 | Corrida con solicitudes de ~32 s | Revisar *Connection Times* de `ab`: la demora estaba en la conexión (reintentos de SYN), no en el procesamiento | Documentada en el resumen de evidencias | Procesamiento máximo 188 ms; kernel sin avisos de SYN flooding |
+| 2026-12-05 | Script de partida de demostración devolvía 409 por secuencia | El servidor no consume número de secuencia en un rechazo 400; el script sí lo incrementaba | Script corregido (el servidor estaba bien) | Partida repetida: S2, S3, S4, C03, C04, C06, C08 y C10 correctos |
+
 ## Pendiente de completar por el grupo
 
-Agregar aquí las consultas que hagan durante el despliegue, la prueba de carga, el fallo controlado y la preparación de la defensa.
+Agregar aquí las consultas que hagan cada integrante durante la preparación de la defensa.

@@ -41,7 +41,9 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
 - [x] Dominio real en la presentación (despliegue y cierre)
 - [x] Números reales de la VM en la presentación (administración y comando)
 - [ ] (Grupo) Commits de cada integrante en el repositorio
-- [ ] (Grupo) Informe técnico PDF ≥ 15 páginas
+- [x] Informe técnico PDF (29 páginas): `docs/informe/Informe-Tecnico-Sudoku-Grupo4.pdf`, se regenera con `node docs/informe/generar_pdf.mjs`
+- [ ] (Grupo) Logo de la UTH en `docs/informe/logo-uth.png` y regenerar el PDF
+- [ ] (Grupo) Capturas: candado desde datos móviles (paso 11 / C16), teléfono real (C13), dos usuarios simultáneos (C14)
 
 ## Revisión
 - 2026-10-07 · Verificado en local:
