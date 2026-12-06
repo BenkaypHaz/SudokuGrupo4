@@ -1,0 +1,298 @@
+Evidencias del servidor · 2026-12-06 01:44:23 UTC · sudoku-grupo4
+
+===== Arquitectura del procesador (ISA) =====
+$ uname -m
+x86_64
+
+===== CPU, vCPU e hipervisor =====
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 7763 64-Core Processor
+CPU family:                              25
+Model:                                   1
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                4890.85
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat umip vaes vpclmulqdq rdpid fsrm
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               32 KiB (1 instance)
+L1i cache:                               32 KiB (1 instance)
+L2 cache:                                512 KiB (1 instance)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: No microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+===== Memoria RAM y swap =====
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           887Mi       418Mi        34Mi        17Mi       474Mi       468Mi
+Swap:          2.0Gi       161Mi       1.8Gi
+
+===== Almacenamiento =====
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  5.6G   23G  20% /
+tmpfs           444M     0  444M   0% /dev/shm
+tmpfs           178M  1.3M  177M   1% /run
+tmpfs           5.0M     0  5.0M   0% /run/lock
+efivarfs        128M   32K  128M   1% /sys/firmware/efi/efivars
+/dev/sda16      881M   85M  735M  11% /boot
+/dev/sda15      105M  6.2M   99M   6% /boot/efi
+tmpfs            89M   12K   89M   1% /run/user/1000
+
+===== Kernel del host =====
+$ uname -r
+7.0.0-1020-azure
+
+===== Kernel visto desde el contenedor web =====
+$ docker compose exec -T web uname -r
+7.0.0-1020-azure
+
+===== Sistema operativo =====
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+===== Versión de Docker =====
+$ docker version
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:44:17 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:40 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+===== Imágenes =====
+$ docker images
+IMAGE                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+caddy:2               4851e54a46b2         92MB         25.1MB   U    
+postgres:16           ce8115080264        667MB          172MB   U    
+proyecto-web:latest   5e49b3251b97        261MB         57.1MB   U    
+
+===== Capas de la imagen web =====
+$ docker history $(docker compose images -q web | head -1)
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+5e49b3251b97   8 minutes ago   CMD ["gunicorn" "config.wsgi:application" "-…   0B        buildkit.dockerfile.v0
+<missing>      8 minutes ago   EXPOSE 8000/tcp                                 0B        buildkit.dockerfile.v0
+<missing>      8 minutes ago   USER app                                        0B        buildkit.dockerfile.v0
+<missing>      8 minutes ago   RUN /bin/sh -c mkdir -p /app/staticfiles && …   475kB     buildkit.dockerfile.v0
+<missing>      8 minutes ago   COPY . . # buildkit                             467kB     buildkit.dockerfile.v0
+<missing>      8 minutes ago   RUN /bin/sh -c pip install --no-cache-dir -r…   68.9MB    buildkit.dockerfile.v0
+<missing>      8 minutes ago   COPY requirements.txt . # buildkit              12.3kB    buildkit.dockerfile.v0
+<missing>      8 minutes ago   RUN /bin/sh -c adduser --disabled-password -…   73.7kB    buildkit.dockerfile.v0
+<missing>      8 minutes ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      8 minutes ago   ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFER…   0B        buildkit.dockerfile.v0
+<missing>      11 days ago     CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      11 days ago     RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      11 days ago     RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+<missing>      11 days ago     ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+<missing>      11 days ago     ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+<missing>      11 days ago     ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      11 days ago     RUN /bin/sh -c set -eux;  apt-get update;  a…   4.93MB    buildkit.dockerfile.v0
+<missing>      11 days ago     ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      11 days ago     ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      13 days ago     # debian.sh --arch 'amd64' out/ 'trixie' '@1…   87.7MB    debuerreotype 0.17
+
+===== Servicios del proyecto =====
+$ docker compose ps
+NAME               IMAGE          COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+proyecto-db-1      postgres:16    "docker-entrypoint.s…"   db        8 minutes ago   Up 8 minutes (healthy)   5432/tcp
+proyecto-proxy-1   caddy:2        "caddy run --config …"   proxy     8 minutes ago   Up 7 minutes             0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp, 443/udp, 2019/tcp
+proyecto-web-1     proyecto-web   "gunicorn config.wsg…"   web       8 minutes ago   Up 7 minutes (healthy)   8000/tcp
+
+===== Procesos del contenedor web =====
+$ docker compose top web
+SERVICE  #   UID       PID   PPID  C   STIME  TTY  TIME      CMD
+web      1   azureus+  3724  3697  0   01:36  ?    00:00:00  /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+web      1   azureus+  3866  3724  0   01:36  ?    00:00:01  /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+web      1   azureus+  3872  3724  0   01:36  ?    00:00:01  /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+web      1   azureus+  3873  3724  0   01:36  ?    00:00:01  /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+
+===== Trabajadores de Gunicorn vistos desde el host =====
+$ ps aux | grep [g]unicorn
+azureus+    3724  0.1  2.1 113804 19348 ?        Ssl  01:36   0:00 /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+azureus+    3866  0.2  5.4  82400 49400 ?        S    01:36   0:01 /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+azureus+    3872  0.2  5.5  80456 50520 ?        S    01:36   0:01 /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+azureus+    3873  0.2  5.5  81080 50408 ?        S    01:36   0:01 /usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -
+
+===== Redes =====
+$ docker network ls
+NETWORK ID     NAME                DRIVER    SCOPE
+f5109c2fdada   bridge              bridge    local
+8b42a1b7f300   host                host      local
+5b472dfb38d6   none                null      local
+ccdab719622d   proyecto_backend    bridge    local
+d67161bc72a0   proyecto_frontend   bridge    local
+
+===== Red backend (interna) =====
+$ docker network inspect $(docker network ls -q --filter name=backend | head -1)
+[
+    {
+        "Name": "proyecto_backend",
+        "Id": "ccdab719622d2aad2091f49cdb0aa463e32de10ca2184ab743c19204cdd0ed93",
+        "Created": "2026-12-06T01:36:15.755828876Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.19.0.0/16",
+                    "Gateway": "172.19.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "76e54ede0e02f5ca478f80fadeb8a55704b37e9a1a9944d267ff64b533fcade4",
+            "com.docker.compose.network": "backend",
+            "com.docker.compose.project": "proyecto",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "82b272902b5e0df349052b4d59a9819faba3f96bdc82804945a9d76063b02154": {
+                "Name": "proyecto-web-1",
+                "EndpointID": "b67b75a468abc377eab1381934932cf6d085b8b36042f618d6569c8b999b09e4",
+                "MacAddress": "2a:e8:d9:ea:d9:2a",
+                "IPv4Address": "172.19.0.3/16",
+                "IPv6Address": ""
+            },
+            "9bdb2047274a905fba55d7207f54b2659b8a1d98735a388ff2448f891724821a": {
+                "Name": "proyecto-db-1",
+                "EndpointID": "30bad0bf7aa7cbd83a2d948810e0275ffc7ca44d098d7f5ac5230b0653b50a85",
+                "MacAddress": "de:91:54:08:e8:66",
+                "IPv4Address": "172.19.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.19.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+
+===== Volúmenes =====
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     proyecto_caddy_config
+local     proyecto_caddy_data
+local     proyecto_pgdata
+local     proyecto_static
+
+===== Puertos publicados en el host =====
+$ ss -tlnp 2>/dev/null | grep -E ':(22|80|443|5432)\b' || true
+LISTEN 0      4096         0.0.0.0:80        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*          
+LISTEN 0      4096         0.0.0.0:443       0.0.0.0:*          
+LISTEN 0      4096            [::]:80           [::]:*          
+LISTEN 0      4096            [::]:22           [::]:*          
+LISTEN 0      4096            [::]:443          [::]:*          
+
+===== Firewall =====
+$ sudo -n ufw status verbose 2>/dev/null || echo 'ejecutar: sudo ufw status verbose'
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+
+===== Consumo de recursos (en reposo) =====
+$ docker stats --no-stream
+CONTAINER ID   NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+d90f641b318b   proyecto-proxy-1   0.00%     27.15MiB / 887.1MiB   3.06%     826kB / 991kB   82MB / 5.95MB     8
+82b272902b5e   proyecto-web-1     0.01%     130.9MiB / 512MiB     25.57%    238kB / 721kB   155MB / 64.2MB    5
+9bdb2047274a   proyecto-db-1      0.00%     44.91MiB / 887.1MiB   5.06%     232kB / 145kB   93.7MB / 68.6MB   9
+
+===== Límites del contenedor web =====
+$ docker inspect --format 'CPUs={{.HostConfig.NanoCpus}} Memoria={{.HostConfig.Memory}}' $(docker compose ps -q web)
+CPUs=1000000000 Memoria=536870912
+
+===== Salud de la aplicación =====
+$ docker inspect --format '{{.State.Health.Status}}' $(docker compose ps -q web)
+healthy

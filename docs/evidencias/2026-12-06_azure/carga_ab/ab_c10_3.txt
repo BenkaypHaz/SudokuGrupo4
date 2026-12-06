@@ -1,0 +1,48 @@
+This is ApacheBench, Version 2.3 <$Revision$>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking grupo4sudokuuth.bid (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Finished 300 requests
+
+
+Server Software:        gunicorn
+Server Hostname:        grupo4sudokuuth.bid
+Server Port:            443
+SSL/TLS Protocol:       TLSv1.3,TLS_AES_128_GCM_SHA256,256,128
+TLS Server Name:        grupo4sudokuuth.bid
+
+Document Path:          /clasificacion/?nivel=facil
+Document Length:        2486 bytes
+
+Concurrency Level:      10
+Time taken for tests:   8.089 seconds
+Complete requests:      300
+Failed requests:        0
+Total transferred:      862500 bytes
+HTML transferred:       745800 bytes
+Requests per second:    37.09 [#/sec] (mean)
+Time per request:       269.624 [ms] (mean)
+Time per request:       26.962 [ms] (mean, across all concurrent requests)
+Transfer rate:          104.13 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:      152  164   7.5    165     179
+Processing:    82   94  12.9     92     237
+Waiting:       82   94  12.8     92     237
+Total:        237  258  17.3    257     410
+
+Percentage of the requests served within a certain time (ms)
+  50%    257
+  66%    264
+  75%    267
+  80%    268
+  90%    273
+  95%    277
+  98%    288
+  99%    311
+ 100%    410 (longest request)

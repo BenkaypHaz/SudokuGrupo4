@@ -1,0 +1,39 @@
+== Fallo controlado · 2026-12-06 01:44:52 UTC
+1) Estado normal:
+SERVICE   STATUS
+db        Up 8 minutes (healthy)
+proxy     Up 8 minutes
+web       Up 8 minutes (healthy)
+/salud/ -> 200 en 0.050033s
+
+2) Se provoca el fallo: docker compose stop db
+ Container proyecto-db-1 Stopping 
+ Container proyecto-db-1 Stopped 
+Síntoma /salud/ -> 503 en 0.362575s
+Síntoma página /clasificacion/ -> 500
+
+3) Evidencia: docker compose ps
+SERVICE   STATUS
+db        Exited (0) 3 seconds ago
+proxy     Up 8 minutes
+web       Up 8 minutes (healthy)
+
+Evidencia: docker compose logs --tail 8 web
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 100, in connect
+    attempts = conninfo_attempts(params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/psycopg/_conninfo_attempts.py", line 55, in conninfo_attempts
+    raise last_exc
+django.db.utils.OperationalError: failed to resolve host 'db': [Errno -3] Temporary failure in name resolution
+172.18.0.3 - - [05/Dec/2026:19:44:57 -0600] "GET /clasificacion/ HTTP/1.1" 500 601 "-" "curl/8.5.0"
+
+4) Causa: el contenedor db está detenido; web no puede abrir conexión a PostgreSQL (host db:5432).
+5) Corrección: docker compose start db
+ Container proyecto-db-1 Starting 
+ Container proyecto-db-1 Started 
+6) Verificación /salud/ -> 200 en 0.068329s
+SERVICE   STATUS
+db        Up 2 seconds (health: starting)
+proxy     Up 8 minutes
+web       Up 8 minutes (healthy)

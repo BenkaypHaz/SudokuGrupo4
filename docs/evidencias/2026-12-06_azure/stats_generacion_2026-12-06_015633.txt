@@ -1,0 +1,50 @@
+--- 01:56:33
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.87MiB / 887.1MiB   2.47%     16.3MB / 27.8MB   118MB / 6.58MB    9
+proyecto-web-1     0.01%     140.4MiB / 512MiB     27.41%    5.66MB / 16.6MB   36.2MB / 22.3MB   5
+proyecto-db-1      0.00%     33.36MiB / 887.1MiB   3.76%     7.03MB / 3.53MB   45.2MB / 5.27MB   9
+--- 01:56:37
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.87MiB / 887.1MiB   2.47%     16.3MB / 27.8MB   118MB / 6.58MB    9
+proyecto-web-1     6.98%     146.3MiB / 512MiB     28.58%    5.66MB / 16.6MB   36.2MB / 22.9MB   6
+proyecto-db-1      0.44%     33.47MiB / 887.1MiB   3.77%     7.03MB / 3.53MB   45.2MB / 5.27MB   9
+--- 01:56:42
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.87MiB / 887.1MiB   2.47%     16.3MB / 27.8MB   118MB / 6.58MB    9
+proyecto-web-1     78.81%    166.5MiB / 512MiB     32.52%    5.88MB / 17.1MB   36.6MB / 24.9MB   6
+proyecto-db-1      5.78%     35.48MiB / 887.1MiB   4.00%     7.38MB / 3.71MB   45.3MB / 7.73MB   10
+--- 01:56:46
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.86MiB / 887.1MiB   2.46%     16.3MB / 27.8MB   118MB / 6.59MB    9
+proyecto-web-1     10.98%    122.7MiB / 512MiB     23.96%    5.96MB / 17.2MB   36.6MB / 24.9MB   5
+proyecto-db-1      0.02%     33.82MiB / 887.1MiB   3.81%     7.61MB / 3.83MB   45.3MB / 9.38MB   9
+--- 01:56:50
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     22.11MiB / 887.1MiB   2.49%     16.3MB / 27.8MB   118MB / 6.59MB    9
+proyecto-web-1     0.01%     122.4MiB / 512MiB     23.91%    5.96MB / 17.2MB   36.6MB / 24.9MB   5
+proyecto-db-1      0.86%     33.87MiB / 887.1MiB   3.82%     7.62MB / 3.83MB   45.3MB / 9.38MB   9
+--- 01:56:54
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.86MiB / 887.1MiB   2.46%     16.3MB / 27.8MB   118MB / 6.59MB    9
+proyecto-web-1     0.01%     124.6MiB / 512MiB     24.33%    5.96MB / 17.2MB   40.2MB / 24.9MB   5
+proyecto-db-1      7.68%     33.89MiB / 887.1MiB   3.82%     7.62MB / 3.83MB   45.3MB / 9.38MB   9
+--- 01:56:58
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.06MiB / 887.1MiB   2.37%     16.3MB / 27.8MB   118MB / 6.59MB    9
+proyecto-web-1     0.03%     124.6MiB / 512MiB     24.33%    5.96MB / 17.2MB   40.2MB / 24.9MB   5
+proyecto-db-1      0.02%     33.84MiB / 887.1MiB   3.82%     7.62MB / 3.83MB   45.3MB / 9.39MB   9
+--- 01:57:02
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.06MiB / 887.1MiB   2.37%     16.3MB / 27.8MB   118MB / 6.59MB    9
+proyecto-web-1     0.01%     124.6MiB / 512MiB     24.33%    5.96MB / 17.2MB   40.2MB / 24.9MB   5
+proyecto-db-1      0.02%     33.84MiB / 887.1MiB   3.82%     7.62MB / 3.83MB   45.3MB / 9.39MB   9
+--- 01:57:06
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.06MiB / 887.1MiB   2.37%     16.3MB / 27.8MB   118MB / 6.59MB    9
+proyecto-web-1     0.04%     124.6MiB / 512MiB     24.33%    5.96MB / 17.2MB   40.2MB / 24.9MB   5
+proyecto-db-1      0.00%     33.81MiB / 887.1MiB   3.81%     7.62MB / 3.83MB   45.3MB / 9.39MB   9
+--- 01:57:09
+NAME               CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+proyecto-proxy-1   0.00%     21.06MiB / 887.1MiB   2.37%     16.3MB / 27.8MB   118MB / 6.59MB    9
+proyecto-web-1     0.01%     124.6MiB / 512MiB     24.33%    5.96MB / 17.2MB   40.2MB / 24.9MB   5
+proyecto-db-1      0.00%     33.81MiB / 887.1MiB   3.81%     7.62MB / 3.83MB   45.3MB / 9.39MB   9

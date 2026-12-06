@@ -32,14 +32,14 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
 - [x] Scripts: `respaldar.sh`, `restaurar.sh`, `evidencias.sh`, `monitorear.sh`, `prueba_carga.sh`
 - [x] Guía `docs/03-despliegue-y-administracion.md` (servidor, 16 pasos, evidencias, carga, respaldo, fallo controlado)
 - [x] Desplegar en la VM (Azure for Students, https://grupo4sudokuuth.bid)
-- [ ] (Grupo) Capturar evidencias (`scripts/evidencias.sh`), prueba de carga, fallo controlado y respaldo en la VM
+- [x] Evidencias, prueba de carga, fallo controlado, respaldo y caso S6 en la VM → `docs/evidencias/2026-12-06_azure/resumen.md`
 
 ## Fase 8 · Documentación (H8)
 - [x] `README.md`, `CREDITOS.md`, `docs/bitacora-ia.md`
 - [x] Completar en README: URL, usuario de prueba, integrantes
 - [x] Presentación (19 diapositivas, 8 expositores) — fuente en `docs/presentacion/deck/`, capturas en `docs/presentacion/capturas/`
 - [x] Dominio real en la presentación (despliegue y cierre)
-- [ ] (Grupo) Números reales de la VM en la nota de administración (carga, fallo controlado)
+- [x] Números reales de la VM en la presentación (administración y comando)
 - [ ] (Grupo) Commits de cada integrante en el repositorio
 - [ ] (Grupo) Informe técnico PDF ≥ 15 páginas
 
@@ -58,3 +58,5 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
   - ufw 22/80/443, solo llave SSH, sin root por SSH. `check --deploy`: solo W005/W021 (subdominios/preload de HSTS, intencional).
   - Prueba de humo en producción: crear partida, pista, jugada repetida idempotente, abandonar, resultado, historial, clasificación.
   - Credenciales de admin en `.env.credenciales` (local, ignorado por git).
+  - Carga con ab (desde PC en Honduras, contenedor httpd:2): ~37 sol/s con -c 10 y ~70 con -c 20, 0 fallidas; web 68 % CPU pico. Límite: latencia de red (~80 ms ida y vuelta), no el servidor.
+  - Fallo controlado: stop db → /salud/ 503, logs "failed to resolve host 'db'" → start db → 200. Respaldo 56 KB recuperó un usuario borrado.
