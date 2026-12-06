@@ -239,15 +239,16 @@ main {
   color: var(--papel);
   text-decoration: none;
   cursor: pointer;
-  transition: transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
 }
-.boton:hover { background: var(--bermellon); border-color: var(--bermellon); color: #fff8ee; }
-.boton:active { transform: translateY(1px) scale(.98); }
+.boton:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--bermellon); }
+.boton:focus-visible { outline: none; transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--bermellon); }
+.boton:active { transform: none; box-shadow: 0 0 0 var(--bermellon); transition-duration: .06s; }
 .boton[disabled] { opacity: .45; cursor: not-allowed; }
 .boton-secundario { background: transparent; color: var(--tinta); }
-.boton-secundario:hover { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.boton-secundario:hover { background: var(--resalte); }
 .boton-peligro { background: transparent; color: var(--bermellon); border-color: var(--bermellon); }
-.boton-peligro:hover { background: var(--bermellon); color: #fff8ee; }
+.boton-peligro:hover { background: var(--bermellon-suave); }
 .boton-grande { font-size: 1.1rem; padding: .9rem 1.8rem; }
 .boton-bloque { width: 100%; }
 .grupo-botones { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
@@ -760,7 +761,7 @@ input[type="range"] { width: 100%; accent-color: var(--bermellon); }
   border-radius: var(--radio);
   box-shadow: 10px 10px 0 var(--tinta);
 }
-.dialogo::backdrop { background: rgba(28, 26, 23, .45); backdrop-filter: blur(3px); }
+.dialogo::backdrop { background: rgba(28, 26, 23, .55); }
 .dialogo .grupo-botones { justify-content: flex-end; margin-top: 1.25rem; }
 
 /* --- Telones (inicio y fin de partida) ------------------------------------ */
@@ -772,9 +773,8 @@ input[type="range"] { width: 100%; accent-color: var(--bermellon); }
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--papel) 70%, transparent);
-  backdrop-filter: blur(5px);
-  animation: aparecer .25s ease;
+  background: color-mix(in srgb, var(--papel) 82%, transparent);
+  animation: aparecer .2s ease;
 }
 .telon[hidden] { display: none; }
 .telon-tarjeta {
@@ -786,7 +786,7 @@ input[type="range"] { width: 100%; accent-color: var(--bermellon); }
   border-radius: var(--radio);
   box-shadow: 10px 10px 0 var(--tinta);
   padding: 2rem 1.5rem 1.75rem;
-  animation: entrar .35s ease both;
+  animation: entrar .3s ease both;
 }
 .telon-tarjeta .grupo-botones { justify-content: center; margin-top: 1.5rem; }
 .telon-datos {

@@ -47,7 +47,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
       Deshacer
     </button>
-    <button type="button" class="herramienta" id="btn-pista" title="Revela la casilla seleccionada">
+    <button type="button" class="herramienta" id="btn-pista" title="Pista">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>
       <span>Pista (<span class="contador" id="pistas-boton">{{ nivel.pistas_ayuda }}</span>)</span>
     </button>
@@ -74,7 +74,6 @@
         <label for="volumen-efectos">Efectos <output id="salida-efectos">{{ preferencias_audio.volumen_efectos }}</output></label>
         <input type="range" id="volumen-efectos" min="0" max="100" step="5" value="{{ preferencias_audio.volumen_efectos }}">
       </div>
-      <p class="ayuda" style="font-size:.8rem;color:var(--tinta-suave);margin:0">Se guarda en tu perfil.</p>
     </div>
 
     <p class="estado-red" id="estado-red" role="status" aria-live="polite"></p>
@@ -85,7 +84,6 @@
   <div class="telon-tarjeta">
     <span class="antetitulo">{{ nivel.nombre }} · {{ nivel.tamano }} × {{ nivel.tamano }}</span>
     <h2 id="telon-inicio-titulo">{% if partida.movimientos %}Retoma tu partida{% else %}¿Listo?{% endif %}</h2>
-    <p>El reloj corre en el servidor: quedan <strong id="telon-tiempo">—</strong>. La música y los efectos empiezan al pulsar el botón.</p>
     <button type="button" class="boton boton-grande" id="btn-comenzar" autofocus>{% if partida.movimientos %}Continuar{% else %}Comenzar{% endif %}</button>
   </div>
 </div>
@@ -109,7 +107,7 @@
 
 <dialog class="dialogo" id="dlg-abandonar" aria-labelledby="dlg-abandonar-titulo">
   <h2 id="dlg-abandonar-titulo">¿Abandonar la partida?</h2>
-  <p>Quedará registrada como <strong>abandonada</strong>, con puntaje 0, y contará como derrota en tus estadísticas.</p>
+  <p>Contará como derrota, con 0 puntos.</p>
   <div class="grupo-botones">
     <button type="button" class="boton boton-secundario" id="dlg-cancelar">Seguir jugando</button>
     <button type="button" class="boton boton-peligro" id="dlg-confirmar">Abandonar</button>

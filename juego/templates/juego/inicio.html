@@ -7,7 +7,7 @@
   <div>
     <span class="antetitulo">Pasatiempo lógico · un jugador</span>
     <h1 class="portada-titulo"><span class="kanji" aria-hidden="true">数独</span>Sudoku</h1>
-    <p class="portada-lema">Completa la cuadrícula para que cada fila, columna y bloque tenga cada número una sola vez. Cada jugada la verifica el servidor.</p>
+    <p class="portada-lema">Completa la cuadrícula para que cada fila, columna y bloque tenga cada número una sola vez.</p>
     <div class="grupo-botones">
       {% if partida_en_curso %}
         <a class="boton boton-grande" href="{{ partida_en_curso.get_absolute_url }}">Continuar partida</a>
@@ -19,7 +19,7 @@
       <a class="boton boton-secundario" href="{% url 'juego:clasificacion' %}">Clasificación</a>
     </div>
     {% if partida_en_curso %}
-      <p class="aviso-curso">Tienes una partida de nivel {{ partida_en_curso.get_dificultad_display }} en curso. El tiempo sigue corriendo en el servidor.</p>
+      <p class="aviso-curso">Tienes una partida de nivel {{ partida_en_curso.get_dificultad_display }} en curso.</p>
     {% endif %}
   </div>
 

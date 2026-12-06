@@ -6,13 +6,12 @@
 <header class="encabezado-pagina">
   <span class="antetitulo">Nueva partida</span>
   <h1>Elige la dificultad</h1>
-  <p>Los niveles cambian el tablero, las casillas iniciales, el tiempo, los errores permitidos y las ayudas. El reloj empieza en el servidor en cuanto comienzas.</p>
 </header>
 
 {% if partida_en_curso %}
   <div class="tarjeta" style="margin-bottom:1.5rem; border-color: var(--indigo)">
     <h3>Tienes una partida en curso</h3>
-    <p>Nivel {{ partida_en_curso.get_dificultad_display }}, iniciada a las {{ partida_en_curso.inicio_servidor|time:"H:i" }}. Si comienzas otra, la actual quedará como <strong>abandonada</strong> (puntaje 0, cuenta como derrota).</p>
+    <p>Nivel {{ partida_en_curso.get_dificultad_display }}, iniciada a las {{ partida_en_curso.inicio_servidor|time:"H:i" }}. Si comienzas otra, esa cuenta como derrota.</p>
     <a class="boton" href="{{ partida_en_curso.get_absolute_url }}">Continuar la partida</a>
   </div>
 {% endif %}

@@ -36,7 +36,6 @@
 = {{ detalle.subtotal }} × {{ detalle.multiplicador }} = {{ detalle.total }}{% if detalle.total == detalle.minimo %}  (mínimo garantizado){% endif %}</code>
       </div>
     {% elif not partida.ganada %}
-      <p class="desglose">Solo las partidas ganadas obtienen puntaje; esta cuenta como derrota en tus estadísticas.</p>
     {% endif %}
 
     <div class="grupo-botones" style="margin-top:1.75rem">

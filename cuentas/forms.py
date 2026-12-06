@@ -6,10 +6,7 @@ from .models import PerfilJugador
 
 
 class RegistroForm(UserCreationForm):
-    email = forms.EmailField(
-        label="Correo electrónico",
-        help_text="Un correo válido; no se comparte con nadie.",
-    )
+    email = forms.EmailField(label="Correo electrónico")
 
     class Meta(UserCreationForm.Meta):
         model = User

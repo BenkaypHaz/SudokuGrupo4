@@ -231,7 +231,7 @@
     if (!estado) return;
     const mostrado = segundosVisibles();
     ui.tiempo.textContent = formatear(mostrado);
-    ui.telonTiempo.textContent = formatear(mostrado);
+    if (ui.telonTiempo) ui.telonTiempo.textContent = formatear(mostrado);
     const alerta = !estado.finalizada && mostrado <= 30;
     ui.indicadorTiempo.classList.toggle("alerta", alerta);
     if (alerta && iniciado) {
@@ -278,7 +278,7 @@
         mostrarRed("");
         return { status: respuesta.status, datos };
       } catch (error) {
-        mostrarRed("Sin conexión con el servidor. Reintentando…");
+        mostrarRed("Sin conexión. Reintentando…");
         await dormir(espera);
         espera = Math.min(espera * 2, 5000);
       }
@@ -374,13 +374,13 @@
     } else if (r.status === 409) {
       if (d.partida) aplicarEstado(d.partida);
       if (estado.finalizada) finalizar();
-      else avisar(d.mensaje || "El tablero se sincronizó con el servidor.");
+      else avisar(d.mensaje || "Tablero actualizado.");
     } else if (r.status === 401) {
       irALogin();
     } else if (r.status === 404) {
       avisar("La partida no existe.", true);
     } else {
-      avisar("Error inesperado del servidor (" + r.status + ").", true);
+      avisar("Ocurrió un error. Intenta de nuevo.", true);
     }
   }
 
@@ -521,7 +521,7 @@
     $("fin-pistas").textContent = estado.pistas_usadas;
     $("fin-resultado").href = estado.url_resultado;
     try { window.localStorage.removeItem(CLAVE_NOTAS); } catch (e) { /* sin almacenamiento */ }
-    setTimeout(() => { ui.telonFin.hidden = false; $("fin-resultado").focus(); }, gano ? 1100 : 700);
+    setTimeout(() => { ui.telonFin.hidden = false; $("fin-resultado").focus(); }, gano ? 1100 : 400);
   }
 
   async function abandonar() {
