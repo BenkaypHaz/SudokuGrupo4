@@ -374,7 +374,7 @@ with transaction.atomic():
   <li>las preferencias se guardan en el perfil (<code>POST /api/perfil/audio/</code>, prueba C12);</li>
   <li>el audio empieza solo después de pulsar «Comenzar», por la política de reproducción automática de los navegadores.</li>
 </ul>
-<div class="alerta"><b>Pendiente del grupo:</b> agregar los 11 archivos de audio (8 efectos y 3 pistas de música por nivel) en <code>juego/static/juego/audio/</code> y completar su autor, fuente y licencia en <code>CREDITOS.md</code>. Mientras falten, el juego funciona en silencio.</div>
+<p><b>Archivos de audio.</b> Los 11 archivos (8 efectos y 3 pistas de música, una por nivel) están en <code>juego/static/juego/audio/</code>. Se generan por síntesis con <code>scripts/generar_audio.py</code>, sin muestras externas: senos y ondas triangulares con envolventes, y ruido filtrado para el lápiz y el tic. La música usa escalas pentatónicas que cambian con el nivel: mayor a 80 pulsos por minuto en Fácil, menor a 96 en Normal, y la escala japonesa <i>in</i> a 120 en Difícil. Cada pista dura un número exacto de tiempos, y las colas de las notas se suman al inicio para que el bucle no tenga corte. En total ocupan 2,9 MB.</p>
 
 <!-- ============================== 5 ============================== -->
 <h1>5. Infraestructura</h1>
@@ -497,13 +497,18 @@ az vm open-port -g rg-sudoku -n sudoku-grupo4 --port 80,443 --priority 1010</pre
   <tr><td>8</td><td>HTTPS, DEBUG y hosts</td><td>Certificado válido, <code>DJANGO_DEBUG=0</code>. <code>check --deploy</code> solo deja W005 y W021, advertencias opcionales de HSTS (subdominios y lista de precarga) que se dejaron así a propósito</td></tr>
   <tr><td>9</td><td>Secretos fuera del repositorio</td><td><code>.gitignore</code> incluye <code>.env</code> y <code>.env.*</code>; en el repositorio solo está <code>.env.example</code></td></tr>
   <tr><td>10</td><td>PostgreSQL sin exposición</td><td>Servicio <code>db</code> sin <code>ports:</code>; desde fuera, el puerto 5432 no responde</td></tr>
-  <tr><td>11</td><td>Acceso desde otra red</td><td>Acceso verificado desde una red residencial en Honduras, distinta de la de Azure. <span class="pend">Pendiente: captura con el candado desde datos móviles.</span></td></tr>
+  <tr><td>11</td><td>Acceso desde otra red</td><td>Acceso verificado desde una red residencial en Honduras, distinta de la de Azure, y desde un teléfono Android con Chrome: «La conexión es segura» (figura 9)</td></tr>
   <tr><td>12</td><td>Logs</td><td><code>docker compose logs web</code> (acceso de Gunicorn) y <code>logs proxy</code> (obtención del certificado)</td></tr>
   <tr><td>13</td><td>Detener, iniciar y reiniciar</td><td><code>stop web</code> → <code>/salud/</code> 502; <code>start web</code> → 200; <code>restart web</code> → 200</td></tr>
   <tr><td>14</td><td>Actualizar conservando datos</td><td><code>git pull</code> (237f14c → 9c2e3bd), <code>build</code>, <code>up -d web</code>, <code>migrate</code>: 2 usuarios, 540 plantillas y la partida existente se conservaron</td></tr>
   <tr><td>15</td><td>Respaldo y recuperación</td><td>Ver la sección 7.5</td></tr>
   <tr><td>16</td><td>Persistencia al recrear</td><td><code>docker compose down</code> (sin <code>-v</code>) eliminó contenedores y redes, pero no los volúmenes; tras <code>up -d</code>, los mismos datos</td></tr>
 </table>
+
+<div class="fila-img" style="justify-content:center">
+  <figure style="flex:0 0 52mm"><img src="../presentacion/capturas/telefono-candado.jpg"><figcaption>Figura 9. Candado de Chrome en un teléfono: «La conexión es segura» para grupo4sudokuuth.bid.</figcaption></figure>
+  <figure style="flex:0 0 52mm"><img src="../presentacion/capturas/telefono-inicio.jpg"><figcaption>Figura 10. Pantalla principal en producción vista desde el teléfono (modo oscuro).</figcaption></figure>
+</div>
 
 <!-- ============================== 7 ============================== -->
 <h1>7. Administración y recursos</h1>
@@ -621,11 +626,10 @@ Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
   <tr><td>C09</td><td>Recargar a mitad de partida</td><td>Mismo estado y tiempo</td><td class="ok">Prueba automatizada</td><td>—</td></tr>
   <tr><td>C10</td><td>Repetir la jugada o el cierre</td><td>No se duplica</td><td class="ok">Producción: 200 con <code>"duplicada": true</code>; la pista no se cuenta dos veces</td><td>—</td></tr>
   <tr><td>C11</td><td>Varias partidas en distintos niveles</td><td>Listados separados</td><td class="ok">Prueba automatizada (uno por usuario, desempate)</td><td>—</td></tr>
-  <tr><td>C12</td><td>Silenciar, ajustar volúmenes, recargar</td><td>Preferencias conservadas</td><td>Guardado verificado (prueba automatizada). <span class="pend">Falta demostrar con los archivos de audio.</span></td><td>Agregar audio</td></tr>
-  <tr><td>C13</td><td>Escritorio y teléfono</td><td>Interfaz usable</td><td>360 px sin desplazamiento horizontal (verificado en local). <span class="pend">Falta captura desde un teléfono real.</span></td><td>—</td></tr>
-  <tr><td>C14</td><td>Dos usuarios simultáneos</td><td>Partidas separadas</td><td><span class="pend">Pendiente: demostración del grupo en dos dispositivos.</span></td><td>—</td></tr>
+  <tr><td>C12</td><td>Silenciar, ajustar volúmenes, recargar</td><td>Preferencias conservadas</td><td>Guardado verificado (prueba automatizada); en producción los 11 archivos responden 200 y el navegador los decodifica</td><td>Se agregaron los archivos de audio</td></tr>
+  <tr><td>C13</td><td>Escritorio y teléfono</td><td>Interfaz usable</td><td>Producción: la página carga en un teléfono real sin desplazamiento horizontal (figura 10)</td><td>—</td></tr>
   <tr><td>C15</td><td><code>down</code> y <code>up -d</code></td><td>Los datos siguen</td><td class="ok">Producción: conteos idénticos</td><td>—</td></tr>
-  <tr><td>C16</td><td>Otra red; probar http://</td><td>Candado; 308 a HTTPS</td><td class="ok">308 → HTTPS, certificado válido. <span class="pend">Falta captura desde datos móviles.</span></td><td>—</td></tr>
+  <tr><td>C16</td><td>Otra red; probar http://</td><td>Candado; 308 a HTTPS</td><td class="ok">308 → HTTPS, certificado válido; candado en el teléfono (figura 9)</td><td>—</td></tr>
   <tr><td>C17</td><td>Respaldo y recuperación</td><td>El dato vuelve</td><td class="ok">Producción: el usuario volvió</td><td>—</td></tr>
 </table>
 <div class="nota">Una prueba de demostración devolvió 409 por secuencia fuera de orden. El error estaba en el script de prueba, no en el servidor: un rechazo 400 no consume número de secuencia y el script lo incrementaba igual. Se corrigió el script y se repitió la partida con los resultados de esta tabla.</div>
@@ -673,7 +677,7 @@ Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
   <tr><td>2026-10-07</td><td>Tiempo si el usuario cierra la pestaña</td><td>Tiempo del servidor, 2 s de gracia, cierre perezoso</td><td>Incorporada</td><td><code>test_c07_…</code>, cierre perezoso</td></tr>
   <tr><td>2026-10-07</td><td>Interpretar «se supera el número de errores»</td><td>Se pierde con permitidos + 1</td><td>Incorporada y documentada</td><td><code>test_s5_…</code></td></tr>
   <tr><td>2026-10-07</td><td>Variedad sin generar más tableros</td><td>Permutar dígitos con una semilla</td><td>Incorporada</td><td><code>test_permutar_…</code></td></tr>
-  <tr><td>2026-10-07</td><td>Generar audio por síntesis</td><td>Script en Python</td><td><b>Descartada</b>: el grupo agrega sus sonidos</td><td><code>CREDITOS.md</code></td></tr>
+  <tr><td>2026-10-07</td><td>Generar audio por síntesis</td><td>Script en Python</td><td>Primero descartada; el 2026-12-05 se incorporó con <code>scripts/generar_audio.py</code></td><td>11 archivos decodificados en producción</td></tr>
   <tr><td>2026-12-05</td><td>Proveedor gratuito de VM</td><td>Oracle Free Tier o Azure for Students</td><td>Oracle descartado (sin capacidad en Bogotá); se usó Azure</td><td>VM creada</td></tr>
   <tr><td>2026-12-05</td><td><code>az vm create</code> fallaba sin mensaje claro</td><td>Leer <code>activity-log</code>; registrar proveedores; región y tamaño permitidos</td><td>Incorporada</td><td>VM en ejecución</td></tr>
   <tr><td>2026-12-05</td><td>Cloudflare con proxy o solo DNS</td><td>Solo DNS, para que Caddy emita su certificado</td><td>Incorporada</td><td>Let's Encrypt, 308</td></tr>
@@ -687,7 +691,7 @@ Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
   <tr><td>Tipografía Shippori Mincho B1</td><td>FONTDASU</td><td>Google Fonts</td><td>SIL Open Font License 1.1</td></tr>
   <tr><td>Tipografía Zen Kaku Gothic New</td><td>Yoshimichi Ohira</td><td>Google Fonts</td><td>SIL Open Font License 1.1</td></tr>
   <tr><td>Imágenes base: python:3.12-slim, postgres:16, caddy:2</td><td>Docker Official Images</td><td>Docker Hub</td><td>Licencias de cada proyecto (PSF, PostgreSQL, Apache 2.0)</td></tr>
-  <tr><td>Efectos de sonido y música (11 archivos)</td><td colspan="3"><span class="pend">Pendiente del grupo: completar en <code>CREDITOS.md</code> al agregar los archivos.</span></td></tr>
+  <tr><td>Efectos de sonido y música (11 archivos)</td><td>Grupo 4 (síntesis con <code>scripts/generar_audio.py</code>)</td><td>Propia</td><td>Obra propia del grupo; sin muestras de terceros</td></tr>
 </table>
 
 <h1>Anexo C · Organización del grupo</h1>

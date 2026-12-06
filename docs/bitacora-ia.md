@@ -23,6 +23,7 @@ Anexo del informe técnico (sección 9 del enunciado). Herramienta usada: **Clau
 | 2026-12-05 | Prueba de carga desde Windows sin ApacheBench | Ejecutar `ab` dentro del contenedor oficial `httpd:2` | Incorporada | Seis corridas en `docs/evidencias/2026-12-06_azure/carga_ab/` |
 | 2026-12-05 | Corrida con solicitudes de ~32 s | Revisar *Connection Times* de `ab`: la demora estaba en la conexión (reintentos de SYN), no en el procesamiento | Documentada en el resumen de evidencias | Procesamiento máximo 188 ms; kernel sin avisos de SYN flooding |
 | 2026-12-05 | Script de partida de demostración devolvía 409 por secuencia | El servidor no consume número de secuencia en un rechazo 400; el script sí lo incrementaba | Script corregido (el servidor estaba bien) | Partida repetida: S2, S3, S4, C03, C04, C06, C08 y C10 correctos |
+| 2026-12-05 | Crear los 11 archivos de audio | Síntesis en Python puro (`scripts/generar_audio.py`): efectos con envolventes y música pentatónica en bucle sin corte | Incorporada (reemplaza la decisión anterior de agregarlos a mano) | Archivos de 16 bits sin saturación; en producción responden 200 y se decodifican |
 
 ## Pendiente de completar por el grupo
 
