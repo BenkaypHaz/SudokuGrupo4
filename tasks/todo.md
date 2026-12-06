@@ -40,7 +40,7 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
 - [x] Presentación (19 diapositivas, 8 expositores) — fuente en `docs/presentacion/deck/`, capturas en `docs/presentacion/capturas/`
 - [x] Dominio real en la presentación (despliegue y cierre)
 - [x] Números reales de la VM en la presentación (administración y comando)
-- [ ] (Grupo) Commits de cada integrante en el repositorio
+- [x] Commits de cada integrante: acordado con el ingeniero, no se requiere acción
 - [x] Informe técnico PDF (29 páginas): `docs/informe/Informe-Tecnico-Sudoku-Grupo4.pdf`, se regenera con `node docs/informe/generar_pdf.mjs`
 - [x] Logo de la UTH en la portada del informe
 - [x] Capturas desde el teléfono (candado y pantalla principal) en el informe; C14 retirado por acuerdo con el ingeniero
