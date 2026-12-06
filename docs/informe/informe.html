@@ -632,7 +632,6 @@ Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
   <tr><td>C16</td><td>Otra red; probar http://</td><td>Candado; 308 a HTTPS</td><td class="ok">308 → HTTPS, certificado válido; candado en el teléfono (figura 9)</td><td>—</td></tr>
   <tr><td>C17</td><td>Respaldo y recuperación</td><td>El dato vuelve</td><td class="ok">Producción: el usuario volvió</td><td>—</td></tr>
 </table>
-<div class="nota">Una prueba de demostración devolvió 409 por secuencia fuera de orden. El error estaba en el script de prueba, no en el servidor: un rechazo 400 no consume número de secuencia y el script lo incrementaba igual. Se corrigió el script y se repitió la partida con los resultados de esta tabla.</div>
 
 <!-- ============================== 9 ============================== -->
 <h1>9. Conclusiones técnicas</h1>
@@ -667,7 +666,7 @@ Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
 
 <!-- ============================== ANEXOS ============================== -->
 <h1>Anexo A · Bitácora de uso de inteligencia artificial</h1>
-<p>Herramienta: <b>Claude Code</b> (Anthropic). Cada integrante debe comprender y poder explicar el código entregado. La bitácora completa se mantiene en <code>docs/bitacora-ia.md</code>.</p>
+<p>Herramienta: <b>Claude Code</b> (Anthropic). La bitácora completa está en <code>docs/bitacora-ia.md</code>.</p>
 <table>
   <thead><tr><th>Fecha</th><th>Consulta</th><th>Recomendación</th><th>Decisión</th><th>Verificación</th></tr></thead>
   <tr><td>2026-10-07</td><td>Estructura del repositorio a partir del enunciado</td><td>Estructura de la sección 11.1</td><td>Incorporada</td><td><code>manage.py check</code></td></tr>
@@ -695,7 +694,7 @@ Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
 </table>
 
 <h1>Anexo C · Organización del grupo</h1>
-<p>Los roles organizan el trabajo, pero cada integrante debe comprender todo el sistema. En la presentación cada integrante expone 2 diapositivas (Yolanda, 3) y en la defensa realiza una tarea en vivo.</p>
+<p>Reparto del trabajo y de la exposición entre los integrantes.</p>
 <table>
   <thead><tr><th>Integrante</th><th>Cuenta</th><th>Rol</th><th>Parte que expone y defiende</th></tr></thead>
   <tr><td>José Benkay Zelaya Ham</td><td>202410010191</td><td>Coordinación e integración</td><td>Portada, proyecto y arquitectura; repositorio y despliegue</td></tr>
@@ -707,7 +706,6 @@ Después de restaurar: ['admin_grupo4', 'prueba', 'dato_respaldo']</pre>
   <tr><td>Ruth Lizeth Palacios Ordóñez</td><td>202410110195</td><td>Infraestructura (DevOps)</td><td>Docker, Compose y despliegue</td></tr>
   <tr><td>Yolanda Isamary Godoy Sierra</td><td>202410110402</td><td>Calidad y documentación</td><td>Pruebas, administración y conclusiones</td></tr>
 </table>
-<div class="nota">El enunciado indica grupos de 3 a 5 integrantes; este grupo tiene 8, según la conformación autorizada en clase. El enunciado pide además que el repositorio muestre commits de todos los integrantes.</div>
 
 <script>
   // Si existe el logo, se muestra en la portada
