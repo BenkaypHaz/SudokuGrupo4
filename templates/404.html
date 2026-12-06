@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}No encontrado{% endblock %}
+{% block contenido %}
+<div class="tarjeta tarjeta-formulario" style="text-align:center">
+  <div class="sello">404<small>No encontrado</small></div>
+  <p style="margin-top:1.5rem">La página o partida que buscas no existe o no te pertenece.</p>
+  <a class="boton" href="{% url 'juego:inicio' %}">Volver al inicio</a>
+</div>
+{% endblock %}

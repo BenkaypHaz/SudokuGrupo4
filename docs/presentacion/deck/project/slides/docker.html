@@ -1,0 +1,14 @@
+<section id="docker" data-transition="fade">
+<p class="ceja">Contenedores</p>
+<h2 class="titulo">Una imagen para la aplicación, Compose para el resto</h2>
+<div class="fila" style="gap:48px;">
+<p class="codigo entra" style="width:820px; font-size:23px;"><span class="kw">FROM</span> python:3.12-slim<br><span class="kw">WORKDIR</span> /app<br><span class="com"># usuario sin privilegios</span><br><span class="kw">RUN</span> adduser --disabled-password --gecos "" app<br><span class="com"># dependencias en su propia capa (caché)</span><br><span class="kw">COPY</span> requirements.txt .<br><span class="kw">RUN</span> pip install --no-cache-dir -r requirements.txt<br><span class="kw">COPY</span> . .<br><span class="kw">USER</span> app<br><span class="kw">EXPOSE</span> 8000<br><span class="kw">CMD</span> ["gunicorn", "config.wsgi:application",<br>&#160;&#160;&#160;&#160;&#160;"--bind", "0.0.0.0:8000", "--workers", "3"]</p>
+<div class="col" style="width:796px; gap:20px;">
+<div class="tarjeta entra" style="--i:1;"><h3>compose.yaml</h3><p>proxy, web y db; red backend interna; volúmenes pgdata, static y caddy_data.</p></div>
+<div class="tarjeta acento entra" style="--i:2;"><h3>Healthchecks</h3><p>db: pg_isready. web: /salud/ responde 200 solo si la base responde.</p></div>
+<div class="tarjeta indigo entra" style="--i:3;"><h3>Límites y secretos</h3><p>web: 1 CPU y 512 MB. Secretos en .env, fuera de Git; solo se sube .env.example.</p></div>
+</div>
+</div>
+<div class="pie"><p class="marca">Dockerfile · compose.yaml · Caddyfile</p><p class="expone">Expone: Ruth</p></div>
+<aside>Explicar el Dockerfile línea por línea: partimos de una imagen ligera de Python 3.12; la aplicación corre con un usuario sin privilegios; requirements.txt se copia antes que el código para que Docker reutilice la capa de dependencias si solo cambia el código. En producción no se usa runserver: Gunicorn con 3 procesos trabajadores. Compose levanta los tres servicios; db y web tienen healthcheck, y web espera a que la base esté sana. El límite de 1 CPU y 512 MB lo aplica cgroups y se ve en la columna LIMIT de docker stats.</aside>
+</section>

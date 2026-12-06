@@ -1,0 +1,12 @@
+<section id="modelo" class="alterna" data-transition="fade">
+<p class="ceja">Modelo de datos</p>
+<h2 class="titulo">Las restricciones de la base protegen las reglas</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+<div class="tarjeta entra"><h3>PerfilJugador</h3><p class="mono" style="font-size:23px;">user 1:1 · alias · volumen_musica · volumen_efectos · silenciado</p><p style="font-size:24px; margin-top:8px;">Se crea con una señal al registrarse.</p></div>
+<div class="tarjeta entra" style="--i:1;"><h3>PlantillaSudoku</h3><p class="mono" style="font-size:23px;">tamano · dificultad · tablero_inicial · solucion · huella</p><p style="font-size:24px; margin-top:8px;"><b style="color:#B8362A;">huella única</b>: no hay tableros repetidos.</p></div>
+<div class="tarjeta acento entra" style="--i:2;"><h3>Partida</h3><p class="mono" style="font-size:23px;">id UUID · estado · inicio_servidor · limite_segundos · puntaje · estado_juego (JSON)</p><p style="font-size:24px; margin-top:8px;"><b style="color:#B8362A;">Una sola EN_CURSO por usuario</b> (restricción única parcial).</p></div>
+<div class="tarjeta acento entra" style="--i:3;"><h3>Movimiento</h3><p class="mono" style="font-size:23px;">partida · numero · tipo · datos · respuesta · aceptado</p><p style="font-size:24px; margin-top:8px;"><b style="color:#B8362A;">Único por (partida, numero)</b>: una jugada no se aplica dos veces.</p></div>
+</div>
+<div class="pie"><p class="marca">juego/models.py · cuentas/models.py</p><p class="expone">Expone: Dilber</p></div>
+<aside>Usamos los modelos comunes de la sección 4.6 más PlantillaSudoku. Lo importante: varias reglas no dependen solo del código Python, las garantiza PostgreSQL. La huella SHA-256 impide guardar dos tableros iguales. La restricción única parcial impide dos partidas EN_CURSO del mismo usuario, aunque lleguen dos peticiones al mismo tiempo. Y (partida, numero) único hace que una jugada repetida no se aplique dos veces. La solución vive en la plantilla; estado_juego solo guarda el tablero actual, las pistas y el id de la plantilla.</aside>
+</section>

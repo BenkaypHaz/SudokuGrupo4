@@ -1,0 +1,17 @@
+{% for campo in form %}
+  <div class="campo{% if campo.field.widget.input_type == 'checkbox' %} casilla-check{% endif %}">
+    {% if campo.field.widget.input_type == "checkbox" %}
+      {{ campo }} {{ campo.label_tag }}
+    {% else %}
+      {{ campo.label_tag }}
+      {{ campo }}
+    {% endif %}
+    {% if campo.errors %}
+      <ul class="errores-campo">{% for error in campo.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if campo.help_text %}<div class="ayuda">{{ campo.help_text|safe }}</div>{% endif %}
+  </div>
+{% endfor %}
+{% if form.non_field_errors %}
+  <ul class="errores-campo">{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+{% endif %}

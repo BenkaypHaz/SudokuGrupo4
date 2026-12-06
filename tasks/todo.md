@@ -1,0 +1,51 @@
+# Proyecto 4 — Sudoku (Arquitectura de Computadoras)
+
+Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con productos verificables.
+
+## Fase 1 · Análisis y reglas (H1)
+- [x] `docs/01-reglas.md`: reglas, parámetros por nivel, justificación, fórmula de puntaje y casos de prueba
+
+## Fase 2 · Diseño (H2 · Revisión 1)
+- [x] `docs/02-diseno.md`: pantallas, modelo de datos, rutas, flujo de jugada y diagrama de arquitectura (Mermaid)
+
+## Fase 3 · Implementación del juego (H3)
+- [x] Proyecto Django 5.2 (`config/`, apps `cuentas/` y `juego/`)
+- [x] `juego/sudoku.py`: backtracking, excavación con conteo de soluciones (corta en 2), huella, permutación de dígitos
+- [x] Modelos: `PlantillaSudoku`, `Partida` (UUID, restricción única EN_CURSO), `Movimiento` (único por partida+número)
+- [x] Comandos `generar_sudokus`, `verificar_sudokus`, `cerrar_partidas_vencidas`
+- [x] Servicio de partida: crear, acción (número/pista), abandonar, tiempo del servidor con 2 s de gracia, cierre perezoso, puntaje una sola vez
+- [x] Endpoints JSON: estado, acción (número de secuencia idempotente), abandonar; 400/401/404/409
+- [x] Pantalla de juego: cuadrícula, teclado numérico táctil, flechas, notas (lápiz), temporizador, animaciones
+
+## Fase 4 · Usuarios, estadísticas y sonido (H4)
+- [x] Registro (correo válido, validadores de contraseña), login, logout por POST
+- [x] Perfil con estadísticas por nivel y preferencias de audio guardadas
+- [x] Historial paginado, resultado, clasificación pública por nivel (top 10, uno por usuario)
+- [x] Controles de volumen/silencio y motor de audio (Web Audio API)
+- [ ] (Usuario) Archivos de audio y su fila en `CREDITOS.md`
+
+## Fase 5 · Contenerización (H5 · Revisión 2)
+- [x] `Dockerfile` (usuario no root), `compose.yaml` (proxy, web, db; red backend interna; pgdata/static; límites; healthchecks), `Caddyfile`, `.env.example`
+- [x] Verificar `docker compose up` en local + `manage.py test` dentro del contenedor
+
+## Fase 6–7 · Despliegue, pruebas y recursos (H6–H7)
+- [x] Scripts: `respaldar.sh`, `restaurar.sh`, `evidencias.sh`, `monitorear.sh`, `prueba_carga.sh`
+- [x] Guía `docs/03-despliegue-y-administracion.md` (servidor, 16 pasos, evidencias, carga, respaldo, fallo controlado)
+- [ ] (Grupo) Desplegar en la VM, capturar evidencias, prueba de carga, fallo controlado
+
+## Fase 8 · Documentación (H8)
+- [x] `README.md`, `CREDITOS.md`, `docs/bitacora-ia.md`
+- [ ] (Grupo) Completar en README: URL, usuario de prueba, integrantes
+- [x] Presentación (19 diapositivas, 8 expositores) — fuente en `docs/presentacion/deck/`, capturas en `docs/presentacion/capturas/`
+- [ ] (Grupo) Completar en la presentación el dominio real y los números de la VM (despliegue, administración, cierre)
+- [ ] (Grupo) Informe técnico PDF ≥ 15 páginas
+
+## Revisión
+- 2026-10-07 · Verificado en local:
+  - `docker compose up`: db y web *healthy*; HTTPS en https://localhost; HTTP→HTTPS (308); estáticos servidos por Caddy; `/salud/` 200.
+  - 35/35 pruebas en PostgreSQL dentro del contenedor y en SQLite local; `makemigrations --check` sin cambios.
+  - `check --deploy`: solo W004 (HSTS en 0 en el `.env` local; producción usa 3600).
+  - Navegador: registro → elegir nivel → jugar (correcto, incorrecto con conflictos, notas, pista) → abandonar → resultado. 360 px sin desplazamiento horizontal; modo claro y oscuro.
+  - Respaldo → borrar usuario → restaurar → el usuario volvió.
+  - S6: CPU de web 0,01 % en reposo → 91,5 % generando 450 tableros (límite 1 CPU).
+- Decisión de reglas: se pierde al **superar** los errores permitidos (error permitidos + 1).

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static sudoku_extras %}
+{% block titulo %}Partida · {{ nivel.nombre }}{% endblock %}
+
+{% block contenido %}
+{% csrf_token %}
+{{ config|json_script:"config-partida" }}
+
+<section class="juego" id="juego" style="--n: {{ nivel.tamano }}" aria-label="Partida de Sudoku">
+  <div class="barra-estado">
+    <div class="indicador indicador-tiempo" id="indicador-tiempo">
+      <span class="indicador-etiqueta">Tiempo restante</span>
+      <span class="indicador-valor" id="tiempo" role="timer">{{ nivel.limite_segundos|mmss }}</span>
+    </div>
+    <div class="indicador" id="indicador-errores">
+      <span class="indicador-etiqueta">Errores</span>
+      <span class="indicador-valor"><span id="errores">0</span><small> / {{ nivel.errores_permitidos }}</small></span>
+      <span class="puntos-error" id="puntos-error" aria-hidden="true"></span>
+    </div>
+    <div class="indicador">
+      <span class="indicador-etiqueta">Pistas</span>
+      <span class="indicador-valor"><span id="pistas">{{ nivel.pistas_ayuda }}</span><small> / {{ nivel.pistas_ayuda }}</small></span>
+    </div>
+    <div class="indicador indicador-nivel">
+      <span><span class="indicador-etiqueta">Nivel</span> <strong>{{ nivel.nombre }}</strong> × {{ nivel.multiplicador }}</span>
+      <span><span class="indicador-etiqueta">Faltan</span> <strong id="faltan">{{ nivel.casillas_por_completar }}</strong></span>
+    </div>
+  </div>
+
+  <div class="zona-tablero">
+    <div class="tablero" id="tablero" role="grid" tabindex="0"
+         aria-label="Tablero de {{ nivel.tamano }} por {{ nivel.tamano }}. Usa las flechas para moverte y los números para escribir."></div>
+  </div>
+
+  <div class="teclado" id="teclado" role="group" aria-label="Teclado numérico"></div>
+
+  <div class="herramientas">
+    <button type="button" class="herramienta" id="btn-notas" aria-pressed="false" title="Notas (N)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Notas
+    </button>
+    <button type="button" class="herramienta" id="btn-borrar" title="Borrar notas (Supr)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20H8l-5-5 10-10 8 8-5 5"/><path d="m6 11 7 7"/></svg>
+      Borrar
+    </button>
+    <button type="button" class="herramienta" id="btn-deshacer" title="Deshacer nota (Ctrl+Z)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      Deshacer
+    </button>
+    <button type="button" class="herramienta" id="btn-pista" title="Revela la casilla seleccionada">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>
+      <span>Pista (<span class="contador" id="pistas-boton">{{ nivel.pistas_ayuda }}</span>)</span>
+    </button>
+    <button type="button" class="herramienta" id="btn-audio" aria-expanded="false" aria-controls="panel-audio" title="Sonido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4Z"/><path id="icono-onda" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      Sonido
+    </button>
+    <button type="button" class="herramienta herramienta-peligro" id="btn-abandonar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>
+      Abandonar
+    </button>
+
+    <div class="panel-audio" id="panel-audio" hidden>
+      <h3>Sonido</h3>
+      <div class="campo casilla-check">
+        <input type="checkbox" id="silenciado" {% if preferencias_audio.silenciado %}checked{% endif %}>
+        <label for="silenciado" style="margin:0">Silenciar todo</label>
+      </div>
+      <div class="campo">
+        <label for="volumen-musica">Música <output id="salida-musica">{{ preferencias_audio.volumen_musica }}</output></label>
+        <input type="range" id="volumen-musica" min="0" max="100" step="5" value="{{ preferencias_audio.volumen_musica }}">
+      </div>
+      <div class="campo">
+        <label for="volumen-efectos">Efectos <output id="salida-efectos">{{ preferencias_audio.volumen_efectos }}</output></label>
+        <input type="range" id="volumen-efectos" min="0" max="100" step="5" value="{{ preferencias_audio.volumen_efectos }}">
+      </div>
+      <p class="ayuda" style="font-size:.8rem;color:var(--tinta-suave);margin:0">Se guarda en tu perfil.</p>
+    </div>
+
+    <p class="estado-red" id="estado-red" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="telon" id="telon-inicio">
+  <div class="telon-tarjeta">
+    <span class="antetitulo">{{ nivel.nombre }} · {{ nivel.tamano }} × {{ nivel.tamano }}</span>
+    <h2 id="telon-inicio-titulo">{% if partida.movimientos %}Retoma tu partida{% else %}¿Listo?{% endif %}</h2>
+    <p>El reloj corre en el servidor: quedan <strong id="telon-tiempo">—</strong>. La música y los efectos empiezan al pulsar el botón.</p>
+    <button type="button" class="boton boton-grande" id="btn-comenzar" autofocus>{% if partida.movimientos %}Continuar{% else %}Comenzar{% endif %}</button>
+  </div>
+</div>
+
+<div class="telon" id="telon-fin" hidden>
+  <div class="telon-tarjeta" role="dialog" aria-modal="true" aria-labelledby="sello">
+    <div class="sello" id="sello">Fin</div>
+    <p class="puntaje-grande"><span id="fin-puntaje">0</span><small>puntos</small></p>
+    <dl class="telon-datos">
+      <div><dt>Duración</dt><dd id="fin-duracion">—</dd></div>
+      <div><dt>Errores</dt><dd id="fin-errores">—</dd></div>
+      <div><dt>Pistas</dt><dd id="fin-pistas">—</dd></div>
+    </dl>
+    <div class="grupo-botones">
+      <a class="boton" id="fin-resultado" href="{{ partida.get_resultado_url }}">Ver resultado</a>
+      <a class="boton boton-secundario" href="{% url 'juego:jugar' %}">Nueva partida</a>
+      <button type="button" class="boton boton-secundario" id="btn-ver-tablero">Ver tablero</button>
+    </div>
+  </div>
+</div>
+
+<dialog class="dialogo" id="dlg-abandonar" aria-labelledby="dlg-abandonar-titulo">
+  <h2 id="dlg-abandonar-titulo">¿Abandonar la partida?</h2>
+  <p>Quedará registrada como <strong>abandonada</strong>, con puntaje 0, y contará como derrota en tus estadísticas.</p>
+  <div class="grupo-botones">
+    <button type="button" class="boton boton-secundario" id="dlg-cancelar">Seguir jugando</button>
+    <button type="button" class="boton boton-peligro" id="dlg-confirmar">Abandonar</button>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'juego/js/audio.js' %}"></script>
+<script src="{% static 'juego/js/partida.js' %}"></script>
+{% endblock %}

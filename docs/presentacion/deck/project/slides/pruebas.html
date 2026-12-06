@@ -1,0 +1,23 @@
+<section id="pruebas" data-transition="fade">
+<p class="ceja">Pruebas</p>
+<h2 class="titulo">35 pruebas automáticas que corren dentro del contenedor</h2>
+<div class="fila" style="gap:56px;">
+<div class="col" style="width:560px; gap:24px;">
+<div class="tarjeta acento entra"><p class="numero rojo">35 / 35</p><p class="etiqueta" style="margin-top:12px;">pasan con PostgreSQL dentro del contenedor web (el mínimo pedido es 10)</p></div>
+<p class="codigo entra" style="--i:1; font-size:22px;">$ docker compose exec web \<br>&#160;&#160;python manage.py test</p>
+</div>
+<table class="tabla entra" style="--i:1; width:1048px; font-size:26px;">
+<tr><th style="width:64%;">Qué se prueba</th><th style="width:36%;">Casos</th></tr>
+<tr><td>Solución única y sin repeticiones</td><td>S1</td></tr>
+<tr><td>Casilla inicial, número malo, 7 en 6 × 6</td><td>S2 · S3 · S4</td></tr>
+<tr><td>Derrota al superar los errores</td><td>S5 · C06</td></tr>
+<tr><td>Puntaje igual al cálculo manual</td><td>C04 · C08</td></tr>
+<tr><td>Tiempo agotado y margen de gracia</td><td>C07</td></tr>
+<tr><td>Recarga, duplicados, acción tras el final</td><td>C09 · C10 · C06</td></tr>
+<tr><td>Privacidad, registro, sesión, audio</td><td>C03 · C01 · C02 · C12</td></tr>
+<tr><td>Clasificación por nivel</td><td>C11</td></tr>
+</table>
+</div>
+<div class="pie"><p class="marca">juego/tests.py · cuentas/tests.py</p><p class="expone">Expone: Yolanda</p></div>
+<aside>El enunciado pide al menos 10 pruebas con el framework de Django; tenemos 35 y pasan dentro del contenedor, con PostgreSQL. Cubren lo que pide la sección 8.1: la lógica central, el cálculo del puntaje, la finalización por tiempo, el rechazo de acciones tras el final, la idempotencia y la privacidad entre usuarios. Las pruebas manuales (C05 tres niveles, C13 teléfono, C14 usuarios simultáneos, C15 persistencia, C16 HTTPS, C17 respaldo) se documentan con capturas en el informe. En la defensa se ejecuta el comando en vivo.</aside>
+</section>

@@ -1,0 +1,29 @@
+<section id="puntaje" class="alterna" data-transition="fade">
+<p class="ceja">Puntuación y estados</p>
+<h2 class="titulo">El puntaje se calcula en el servidor, una sola vez</h2>
+<div class="fila" style="gap:56px;">
+<div class="col" style="width:888px; gap:28px;">
+<div class="tarjeta acento entra">
+<p class="mono" style="font-size:27px; color:#1D1B18; line-height:1.5;">(1200 + segundos restantes − 100 × errores − 100 × pistas) × multiplicador</p>
+<p style="font-size:24px; margin-top:12px;">Mínimo 100 × multiplicador si gana. Valores redondeados al entero.</p>
+</div>
+<div class="entra" style="--i:1;">
+<p class="etiqueta">Ejemplo de la ficha · Normal, 312 s restantes, 2 errores</p>
+<p class="cita" style="margin-top:8px;">(1200 + 312 − 200) × 1,5 = <span class="rojo">1968</span></p>
+</div>
+<div class="col entra" style="--i:2; gap:12px;">
+<p class="etiqueta">Estados de la partida</p>
+<div class="fila" style="gap:12px; flex-wrap:wrap;">
+<p class="pildora" style="background:#FBF7F0;">EN_CURSO · acepta jugadas</p>
+<p class="pildora" style="background:#DDE7D8;">GANADA · fórmula</p>
+<p class="pildora" style="background:#F2D9D3;">PERDIDA · 0</p>
+<p class="pildora" style="background:#F2D9D3;">TIEMPO_AGOTADO · 0</p>
+<p class="pildora" style="background:#F2D9D3;">ABANDONADA · 0</p>
+</div>
+</div>
+</div>
+<img class="captura entra" style="--i:1; width:720px; height:450px;" src="/_blob/4724f888c4244e85bff53e058c653e3e" alt="Pantalla de resultado: partida ganada en Normal con 1968 puntos y el cálculo desglosado">
+</div>
+<div class="pie"><p class="marca">calcular_puntaje() en juego/servicios.py</p><p class="expone">Expone: Jesús</p></div>
+<aside>La fórmula premia el tiempo que sobra y castiga errores y pistas. El navegador nunca envía el puntaje: Django lo calcula con su propio reloj y sus propios contadores al cerrar la partida. La captura es una partida real del sistema que dio exactamente el ejemplo de la ficha: 1968 puntos; la pantalla de resultado muestra el cálculo paso a paso. Solo GANADA tiene puntaje; los otros tres finales guardan 0 pero cuentan en historial y estadísticas.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="generacion" data-transition="fade">
+<p class="ceja">Generación de tableros</p>
+<h2 class="titulo">Backtracking para llenar, excavación para garantizar solución única</h2>
+<div class="fila" style="gap:48px;">
+<div class="col" style="width:760px; gap:26px;">
+<div class="paso entra"><p class="n">1</p><p><b style="color:#1D1B18;">Llenar:</b> backtracking que prueba números en orden aleatorio. Elige primero la casilla con menos candidatos y usa máscaras de bits.</p></div>
+<div class="paso entra" style="--i:1;"><p class="n">2</p><p><b style="color:#1D1B18;">Excavar:</b> quita casillas una a una y cuenta soluciones; el contador se detiene al hallar 2. Si hay más de una, devuelve la casilla.</p></div>
+<div class="paso entra" style="--i:2;"><p class="n">3</p><p><b style="color:#1D1B18;">Huella:</b> SHA-256 del tablero inicial, con restricción única, para no repetir plantillas.</p></div>
+<div class="paso entra" style="--i:3;"><p class="n">4</p><p><b style="color:#1D1B18;">Variedad:</b> cada partida permuta los dígitos con su semilla; sigue siendo válida y única.</p></div>
+</div>
+<p class="codigo entra" style="--i:1; width:856px;"><span class="kw">def</span> excavar(solucion, pistas_objetivo, rng):<br>&#160;&#160;&#160;&#160;tablero = [fila[:] <span class="kw">for</span> fila <span class="kw">in</span> solucion]<br>&#160;&#160;&#160;&#160;rng.shuffle(posiciones)<br>&#160;&#160;&#160;&#160;<span class="kw">for</span> f, c <span class="kw">in</span> posiciones:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> pistas &lt;= pistas_objetivo: <span class="kw">break</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;valor = tablero[f][c]<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tablero[f][c] = 0<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="com"># ¿sigue habiendo una sola solución?</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">if</span> contar_soluciones(tablero, 2) == 1:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pistas -= 1<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="kw">else</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;tablero[f][c] = valor&#160;&#160;<span class="com"># se devuelve</span><br>&#160;&#160;&#160;&#160;<span class="kw">return</span> tablero, pistas</p>
+</div>
+<div class="pie"><p class="marca">juego/sudoku.py · simplificado</p><p class="expone">Expone: Alex</p></div>
+<aside>Primero se genera una cuadrícula completa con backtracking: se llena casilla por casilla y, si no hay número posible, se retrocede. Para que sea rápido, se elige siempre la casilla con menos candidatos y los candidatos se calculan con máscaras de bits. Luego se excava: se quita una casilla y se cuenta cuántas soluciones tiene el tablero; el contador se detiene en 2, porque solo nos importa saber si es única. Si deja de serlo, la casilla vuelve. Basta una pasada: una casilla que no se pudo quitar nunca se podrá quitar después. Esto lo verifica la prueba S1.</aside>
+</section>

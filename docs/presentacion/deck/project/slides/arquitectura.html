@@ -1,0 +1,32 @@
+<section id="arquitectura" class="alterna" data-transition="fade">
+<p class="ceja">Arquitectura de servicios</p>
+<h2 class="titulo">Tres contenedores, una sola puerta de entrada</h2>
+<div style="position:relative; width:1664px; height:560px;">
+<div class="tarjeta" style="position:absolute; left:0; top:0; width:340px; height:220px; box-sizing:border-box; padding:24px 26px;">
+<h3 style="font-size:34px;">Navegador</h3>
+<p style="font-size:24px;">HTML, CSS y JS; envía cada jugada con fetch y CSRF</p>
+</div>
+<div class="tarjeta indigo" style="--i:1; position:absolute; left:441px; top:0; width:340px; height:220px; box-sizing:border-box; padding:24px 26px;">
+<h3 style="font-size:34px;">proxy · Caddy</h3>
+<p style="font-size:24px;">HTTPS, HTTP→HTTPS, sirve /static/. Único que publica 80 y 443</p>
+</div>
+<div class="tarjeta indigo" style="--i:2; position:absolute; left:882px; top:0; width:340px; height:220px; box-sizing:border-box; padding:24px 26px;">
+<h3 style="font-size:34px;">web · Gunicorn</h3>
+<p style="font-size:24px;">Django con 3 trabajadores en :8000 (no publicado). 1 CPU · 512 MB</p>
+</div>
+<div class="tarjeta acento" style="--i:3; position:absolute; left:1323px; top:0; width:341px; height:220px; box-sizing:border-box; padding:24px 26px;">
+<h3 style="font-size:34px;">db · PostgreSQL</h3>
+<p style="font-size:24px;">:5432 solo en la red interna; nunca expuesta a internet</p>
+</div>
+<x-connector x1="340" y1="110" x2="441" y2="110" head="end" style="color:#1D1B18; border-width:3px;"></x-connector>
+<x-connector x1="781" y1="110" x2="882" y2="110" head="end" style="color:#1D1B18; border-width:3px;"></x-connector>
+<x-connector x1="1222" y1="110" x2="1323" y2="110" head="end" style="color:#1D1B18; border-width:3px;"></x-connector>
+<div class="entra" style="--i:4; position:absolute; left:441px; top:256px; width:781px; height:56px; box-sizing:border-box; border:3px solid #2A4699; border-radius:10px; display:flex; align-items:center; padding:0 20px;"><p style="font-size:24px; color:#2A4699;"><b>red frontend</b> · proxy ↔ web</p></div>
+<div class="entra" style="--i:5; position:absolute; left:882px; top:328px; width:782px; height:56px; box-sizing:border-box; border:3px solid #B8362A; border-radius:10px; display:flex; align-items:center; padding:0 20px;"><p style="font-size:24px; color:#B8362A;"><b>red backend</b> · internal: true · web ↔ db</p></div>
+<div class="entra" style="--i:6; position:absolute; left:0; top:420px; width:340px; height:130px; box-sizing:border-box; background:#FBF7F0; border:2px dashed #8C7F6A; border-radius:10px; padding:18px 22px;"><p style="font-size:24px;"><b style="color:#1D1B18;">caddy_data</b><br>certificados TLS</p></div>
+<div class="entra" style="--i:6; position:absolute; left:441px; top:420px; width:781px; height:130px; box-sizing:border-box; background:#FBF7F0; border:2px dashed #8C7F6A; border-radius:10px; padding:18px 22px;"><p style="font-size:24px;"><b style="color:#1D1B18;">static</b><br>web lo llena con collectstatic; Caddy lo lee y lo sirve</p></div>
+<div class="entra" style="--i:6; position:absolute; left:1323px; top:420px; width:341px; height:130px; box-sizing:border-box; background:#FBF7F0; border:2px dashed #8C7F6A; border-radius:10px; padding:18px 22px;"><p style="font-size:24px;"><b style="color:#1D1B18;">pgdata</b><br>los datos sobreviven al contenedor</p></div>
+</div>
+<div class="pie"><p class="marca">Volúmenes con borde punteado · compose.yaml</p><p class="expone">Expone: José Benkay</p></div>
+<aside>Recorrer el diagrama de izquierda a derecha. Solo el proxy publica puertos (80 y 443): Docker abre en el firewall lo que se publica, por eso la base no lleva «ports». Dos redes: frontend une proxy y web; backend es interna, así que la base no tiene salida ni entrada desde internet. web está en las dos. Los volúmenes guardan lo que debe sobrevivir a un contenedor: datos de PostgreSQL, estáticos y certificados. Los tres contenedores comparten el kernel Linux de la VM; cgroups limita a web a 1 CPU y 512 MB.</aside>
+</section>

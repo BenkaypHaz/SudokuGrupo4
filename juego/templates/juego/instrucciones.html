@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load sudoku_extras %}
+{% block titulo %}Instrucciones{% endblock %}
+
+{% block contenido %}
+<header class="encabezado-pagina">
+  <span class="antetitulo">Cómo se juega</span>
+  <h1>Instrucciones</h1>
+  <p>Llena las casillas vacías. Cada número que escribes se envía al servidor, que lo compara con la solución: si es correcto queda fijo; si no, se rechaza y suma un error.</p>
+</header>
+
+<div class="rejilla-2">
+  <section class="tarjeta">
+    <h2>Reglas</h2>
+    <ol class="reglas">
+      <li>Cada fila, cada columna y cada bloque contienen cada número <strong>una sola vez</strong>.</li>
+      <li>Fácil usa una cuadrícula de 6 × 6 (números 1 a 6, bloques de 2 × 3). Normal y Difícil usan 9 × 9 (números 1 a 9, bloques de 3 × 3).</li>
+      <li>Las casillas iniciales, en negro, no se pueden modificar.</li>
+      <li>Un número correcto queda fijo en azul. Uno incorrecto se rechaza y suma un error.</li>
+      <li>Una <strong>pista</strong> revela el valor correcto de la casilla vacía que elijas y descuenta 100 puntos.</li>
+      <li>Ganas al completar todas las casillas. Pierdes si superas los errores permitidos o se acaba el tiempo.</li>
+    </ol>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Controles</h2>
+    <table class="tabla">
+      <thead><tr><th>Acción</th><th>Computadora</th><th>Teléfono</th></tr></thead>
+      <tbody>
+        <tr><td>Seleccionar casilla</td><td>Clic o <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd></td><td>Toque</td></tr>
+        <tr><td>Ingresar número</td><td><kbd>1</kbd>–<kbd>9</kbd> o teclado en pantalla</td><td>Teclado en pantalla</td></tr>
+        <tr><td>Pedir pista</td><td>Botón Pista</td><td>Botón Pista</td></tr>
+        <tr><td>Notas (lápiz)</td><td><kbd>N</kbd> activa/desactiva</td><td>Botón Notas</td></tr>
+        <tr><td>Borrar notas de la casilla</td><td><kbd>Supr</kbd> o <kbd>⌫</kbd></td><td>Botón Borrar</td></tr>
+        <tr><td>Deshacer última nota</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Botón Deshacer</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem">Las notas son solo tuyas: se guardan en tu navegador y no cuentan como jugadas.</p>
+  </section>
+</div>
+
+<section class="tarjeta" style="margin-top:1.25rem">
+  <h2>Ejemplo ilustrado</h2>
+  <div class="ejemplo">
+    <div class="ejemplo-zona">
+      <div class="tablero" style="--n:6" aria-label="Tablero de ejemplo de 6 por 6">
+        {% for fila in ejemplo %}{% with f=forloop.counter %}
+          {% for casilla in fila %}
+            <div class="celda {% if casilla.valor %}inicial{% endif %}{% if casilla.objetivo %} objetivo{% endif %}{% if forloop.counter == 3 %} borde-bloque-derecho{% endif %}{% if forloop.last %} sin-borde-derecho{% endif %}{% if f == 2 or f == 4 %} borde-bloque-inferior{% endif %}{% if f == 6 %} sin-borde-inferior{% endif %}">{% if casilla.objetivo %}?{% else %}{{ casilla.valor }}{% endif %}</div>
+          {% endfor %}
+        {% endwith %}{% endfor %}
+      </div>
+    </div>
+    <div>
+      <p>Observa la casilla marcada en la fila 1, columna 3. En su fila ya están <strong>1, 2, 4, 5 y 6</strong>: el único número posible es el <strong>3</strong>.</p>
+      <p>Lo escribes, el servidor confirma que coincide con la solución y la casilla queda fija en azul. Si hubieras escrito, por ejemplo, un 5, el servidor lo rechazaría y sumaría un error; en Fácil y Normal además se resaltan las casillas con las que choca.</p>
+      <p>Al completar una fila, columna o bloque, la zona destella. Cuando quedan 30 segundos el reloj se pone naranja.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tarjeta" style="margin-top:1.25rem">
+  <h2>Niveles y puntuación</h2>
+  <div style="overflow-x:auto">
+    <table class="tabla">
+      <thead><tr><th>Parámetro</th>{% for nivel in niveles %}<th>{{ nivel.nombre }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        <tr><td>Cuadrícula</td>{% for n in niveles %}<td>{{ n.tamano }} × {{ n.tamano }}</td>{% endfor %}</tr>
+        <tr><td>Casillas iniciales</td>{% for n in niveles %}<td>{{ n.casillas_iniciales }}</td>{% endfor %}</tr>
+        <tr><td>Por completar</td>{% for n in niveles %}<td>{{ n.casillas_por_completar }}</td>{% endfor %}</tr>
+        <tr><td>Errores permitidos</td>{% for n in niveles %}<td>{{ n.errores_permitidos }}</td>{% endfor %}</tr>
+        <tr><td>Pistas de ayuda</td>{% for n in niveles %}<td>{% if n.pistas_ayuda %}{{ n.pistas_ayuda }} (−{{ n.costo_pista }} c/u){% else %}Ninguna{% endif %}</td>{% endfor %}</tr>
+        <tr><td>Resaltar conflictos</td>{% for n in niveles %}<td>{{ n.resaltar_conflictos|yesno:"Sí,No" }}</td>{% endfor %}</tr>
+        <tr><td>Tiempo límite</td>{% for n in niveles %}<td>{{ n.limite_segundos }} s</td>{% endfor %}</tr>
+        <tr><td>Multiplicador</td>{% for n in niveles %}<td>× {{ n.multiplicador }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1rem"><strong>Puntaje</strong> = (1200 + segundos restantes − 100 × errores − 100 × pistas) × multiplicador; mínimo 100 × multiplicador si ganas. Solo las partidas ganadas entran en la clasificación.</p>
+  <p>Ejemplo (Normal): quedan 312 s, 2 errores, sin pistas → (1200 + 312 − 200) × 1.5 = <strong>1968</strong>.</p>
+</section>
+{% endblock %}

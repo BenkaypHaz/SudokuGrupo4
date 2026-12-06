@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load sudoku_extras %}
+{% block titulo %}Perfil{% endblock %}
+
+{% block contenido %}
+<header class="encabezado-pagina">
+  <span class="antetitulo">Perfil de jugador</span>
+  <h1>{{ perfil.nombre_publico }}</h1>
+  <p>Cuenta <strong>{{ user.username }}</strong> · {{ user.email }}</p>
+</header>
+
+{% with t=estadisticas.totales %}
+<dl class="cifras">
+  <div class="cifra"><dt>Jugadas</dt><dd>{{ t.jugadas }}</dd></div>
+  <div class="cifra"><dt>Ganadas</dt><dd>{{ t.ganadas }}</dd></div>
+  <div class="cifra"><dt>Perdidas</dt><dd>{{ t.perdidas }}</dd></div>
+  <div class="cifra destacada"><dt>% victorias</dt><dd>{{ t.porcentaje_victorias }}%</dd></div>
+  <div class="cifra"><dt>Mejor puntaje</dt><dd>{{ t.mejor_puntaje|default:"—" }}</dd></div>
+</dl>
+{% endwith %}
+
+<section class="tarjeta" style="margin-bottom:1.25rem">
+  <h2>Por nivel</h2>
+  <table class="tabla tabla-apilable">
+    <thead>
+      <tr><th>Nivel</th><th class="num">Jugadas</th><th class="num">Ganadas</th><th class="num">Perdidas</th><th class="num">% vict.</th><th class="num">Mejor puntaje</th><th class="num">Mejor tiempo</th><th class="num">Tiempo prom.</th><th class="num">s / casilla</th></tr>
+    </thead>
+    <tbody>
+      {% for fila in estadisticas.por_nivel %}
+        <tr>
+          <td data-etiqueta="Nivel"><strong>{{ fila.nivel.nombre }}</strong></td>
+          <td data-etiqueta="Jugadas" class="num">{{ fila.jugadas }}</td>
+          <td data-etiqueta="Ganadas" class="num">{{ fila.ganadas }}</td>
+          <td data-etiqueta="Perdidas" class="num">{{ fila.perdidas }}</td>
+          <td data-etiqueta="% victorias" class="num">{{ fila.porcentaje_victorias }}%</td>
+          <td data-etiqueta="Mejor puntaje" class="num">{{ fila.mejor_puntaje|default:"—" }}</td>
+          <td data-etiqueta="Mejor tiempo" class="num">{{ fila.mejor_tiempo|mmss }}</td>
+          <td data-etiqueta="Tiempo promedio" class="num">{{ fila.tiempo_promedio|mmss }}</td>
+          <td data-etiqueta="Segundos por casilla" class="num">{{ fila.segundos_por_casilla|default:"—" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="margin:1rem 0 0;font-size:.85rem;color:var(--tinta-suave)">Los tiempos se calculan con las partidas ganadas. Abandonos y tiempo agotado cuentan como derrotas.</p>
+</section>
+
+<section class="tarjeta tarjeta-formulario" style="margin:0">
+  <h2>Preferencias</h2>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {% include "campos.html" %}
+    <button class="boton" type="submit">Guardar</button>
+  </form>
+</section>
+{% endblock %}

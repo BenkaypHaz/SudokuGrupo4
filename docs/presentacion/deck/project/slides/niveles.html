@@ -1,0 +1,23 @@
+<section id="niveles" data-transition="fade">
+<p class="ceja">Reglas y niveles</p>
+<h2 class="titulo">Cada nivel cambia las condiciones, no solo el nombre</h2>
+<div class="fila" style="gap:48px;">
+<table class="tabla entra" style="width:1060px;">
+<tr><th style="width:40%;">Parámetro</th><th style="width:20%; text-align:center;">Fácil</th><th style="width:20%; text-align:center;">Normal</th><th style="width:20%; text-align:center;">Difícil</th></tr>
+<tr><td>Cuadrícula y bloques</td><td style="text-align:center;">6 × 6 · 2×3</td><td style="text-align:center;">9 × 9 · 3×3</td><td style="text-align:center;">9 × 9 · 3×3</td></tr>
+<tr><td>Casillas iniciales</td><td style="text-align:center;">18</td><td style="text-align:center;">36</td><td style="text-align:center;">28</td></tr>
+<tr><td>Casillas por completar</td><td style="text-align:center;">18</td><td style="text-align:center;">45</td><td style="text-align:center;">53</td></tr>
+<tr><td>Errores permitidos</td><td style="text-align:center;">5</td><td style="text-align:center;">4</td><td style="text-align:center;">3</td></tr>
+<tr><td>Pistas de ayuda (−100 c/u)</td><td style="text-align:center;">2</td><td style="text-align:center;">1</td><td style="text-align:center;">Ninguna</td></tr>
+<tr><td>Resalta conflictos</td><td style="text-align:center;">Sí</td><td style="text-align:center;">Sí</td><td style="text-align:center;">No</td></tr>
+<tr><td>Tiempo límite</td><td style="text-align:center;">6 min</td><td style="text-align:center;">15 min</td><td style="text-align:center;">20 min</td></tr>
+<tr><td>Multiplicador</td><td style="text-align:center;">× 1,0</td><td style="text-align:center;">× 1,5</td><td style="text-align:center;">× 2,0</td></tr>
+</table>
+<div class="col" style="width:556px;">
+<div class="tarjeta acento entra" style="--i:1;"><h3>Reglas del servidor</h3><p>Las casillas iniciales no se modifican. Un número correcto queda fijo; uno incorrecto se rechaza y suma un error.</p></div>
+<div class="tarjeta entra" style="--i:2;"><h3>Se pierde al superar</h3><p>En Normal se permiten 4 errores: el quinto termina la partida como PERDIDA.</p></div>
+</div>
+</div>
+<div class="pie"><p class="marca">Parámetros en juego/niveles.py</p><p class="expone">Expone: Jesús</p></div>
+<aside>Los parámetros vienen de la ficha del proyecto y viven en un solo archivo, juego/niveles.py, como un dataclass inmutable. Fácil sirve para aprender en un tablero pequeño; Difícil quita 8 pistas iniciales, no tiene ayudas y no resalta conflictos, lo que obliga a deducir. Aclarar la interpretación: «se supera el número de errores» significa que se pierde con el error permitidos + 1, decisión documentada en docs/01-reglas.md.</aside>
+</section>

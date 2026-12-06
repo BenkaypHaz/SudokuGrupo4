@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load sudoku_extras %}
+{% block titulo %}Resultado{% endblock %}
+
+{% block contenido %}
+<div class="resultado">
+  <section>
+    <div class="resultado-cabeza">
+      <span class="antetitulo">Partida terminada · {{ nivel.nombre }}</span><br>
+      <div class="sello {% if partida.ganada %}sello-ganada{% endif %}" style="margin-top:1rem">
+        {% if partida.ganada %}¡Resuelto!<small>Victoria</small>
+        {% elif partida.estado == "PERDIDA" %}Perdida<small>Demasiados errores</small>
+        {% elif partida.estado == "TIEMPO_AGOTADO" %}Tiempo<small>agotado</small>
+        {% else %}Abandonada<small>Sin puntaje</small>{% endif %}
+      </div>
+      <p class="puntaje-grande">{{ partida.puntaje }}<small>puntos</small></p>
+    </div>
+
+    <dl class="datos-lista">
+      <div><dt>Resultado</dt><dd><span class="insignia {{ partida.estado|clase_estado }}">{{ partida.get_estado_display }}</span></dd></div>
+      <div><dt>Dificultad</dt><dd>{{ nivel.nombre }} × {{ nivel.multiplicador }}</dd></div>
+      <div><dt>Duración</dt><dd>{{ partida.duracion_segundos|mmss }}</dd></div>
+      <div><dt>Límite</dt><dd>{{ partida.limite_segundos|mmss }}</dd></div>
+      <div><dt>Errores</dt><dd>{{ partida.errores }} / {{ nivel.errores_permitidos }}</dd></div>
+      <div><dt>Pistas</dt><dd>{{ pistas }}</dd></div>
+      <div><dt>Movimientos</dt><dd>{{ partida.movimientos }}</dd></div>
+      <div><dt>Casillas completadas</dt><dd>{{ completadas }} / {{ nivel.casillas_por_completar }}</dd></div>
+      <div><dt>Inicio</dt><dd>{{ partida.inicio_servidor|date:"d/m/Y H:i:s" }}</dd></div>
+      <div><dt>Fin</dt><dd>{{ partida.fin_servidor|date:"d/m/Y H:i:s" }}</dd></div>
+    </dl>
+
+    {% if detalle %}
+      <div class="desglose">
+        <h3>Cálculo del puntaje</h3>
+        <code>({{ detalle.base }} + {{ detalle.segundos_restantes }} s − {{ detalle.descuento_errores }} errores − {{ detalle.descuento_pistas }} pistas) × {{ detalle.multiplicador }}
+= {{ detalle.subtotal }} × {{ detalle.multiplicador }} = {{ detalle.total }}{% if detalle.total == detalle.minimo %}  (mínimo garantizado){% endif %}</code>
+      </div>
+    {% elif not partida.ganada %}
+      <p class="desglose">Solo las partidas ganadas obtienen puntaje; esta cuenta como derrota en tus estadísticas.</p>
+    {% endif %}
+
+    <div class="grupo-botones" style="margin-top:1.75rem">
+      <a class="boton" href="{% url 'juego:jugar' %}">Nueva partida</a>
+      <a class="boton boton-secundario" href="{% url 'juego:historial' %}">Historial</a>
+      <a class="boton boton-secundario" href="{% url 'juego:clasificacion' %}?nivel={{ nivel.clave }}">Clasificación</a>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Tablero final</h3>
+    <div class="tablero-final">
+      <div class="tablero" style="--n: {{ nivel.tamano }}" aria-label="Tablero final">
+        {% for fila in tablero %}{% with ultima_fila=forloop.last %}
+          {% for casilla in fila %}
+            <div class="celda {{ casilla.tipo }}{% if casilla.borde_derecho %} borde-bloque-derecho{% endif %}{% if forloop.last %} sin-borde-derecho{% endif %}{% if casilla.borde_inferior %} borde-bloque-inferior{% endif %}{% if ultima_fila %} sin-borde-inferior{% endif %}"><span class="valor">{{ casilla.valor }}</span></div>
+          {% endfor %}
+        {% endwith %}{% endfor %}
+      </div>
+    </div>
+    <div class="leyenda">
+      <span class="l-inicial">Inicial</span>
+      <span class="l-resuelta">Resuelta por ti</span>
+      <span class="l-revelada">Pista</span>
+      {% if not partida.ganada %}<span class="l-solucion">Solución (no completada)</span>{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

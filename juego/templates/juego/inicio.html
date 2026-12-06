@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load sudoku_extras %}
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+<section class="portada">
+  <div>
+    <span class="antetitulo">Pasatiempo lógico · un jugador</span>
+    <h1 class="portada-titulo"><span class="kanji" aria-hidden="true">数独</span>Sudoku</h1>
+    <p class="portada-lema">Completa la cuadrícula para que cada fila, columna y bloque tenga cada número una sola vez. Cada jugada la verifica el servidor.</p>
+    <div class="grupo-botones">
+      {% if partida_en_curso %}
+        <a class="boton boton-grande" href="{{ partida_en_curso.get_absolute_url }}">Continuar partida</a>
+        <a class="boton boton-secundario" href="{% url 'juego:jugar' %}">Elegir nivel</a>
+      {% else %}
+        <a class="boton boton-grande" href="{% url 'juego:jugar' %}">Jugar</a>
+      {% endif %}
+      <a class="boton boton-secundario" href="{% url 'juego:instrucciones' %}">Instrucciones</a>
+      <a class="boton boton-secundario" href="{% url 'juego:clasificacion' %}">Clasificación</a>
+    </div>
+    {% if partida_en_curso %}
+      <p class="aviso-curso">Tienes una partida de nivel {{ partida_en_curso.get_dificultad_display }} en curso. El tiempo sigue corriendo en el servidor.</p>
+    {% endif %}
+  </div>
+
+  <div class="mini-tablero" aria-hidden="true">
+    {% for casilla in mini_tablero %}
+      <span class="{% if not casilla.valor %}vacia{% elif casilla.jugador %}jugador{% endif %}" style="animation-delay: {{ casilla.retraso }}ms">{{ casilla.valor }}</span>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="niveles-resumen" aria-label="Niveles">
+  {% for nivel in niveles %}
+    <article class="tarjeta">
+      <span class="antetitulo">× {{ nivel.multiplicador }}</span>
+      <h3>{{ nivel.nombre }}</h3>
+      <p>{{ nivel.tamano }} × {{ nivel.tamano }}, {{ nivel.casillas_iniciales }} casillas iniciales, {{ nivel.limite_segundos|mmss }} min y {{ nivel.errores_permitidos }} errores permitidos.</p>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

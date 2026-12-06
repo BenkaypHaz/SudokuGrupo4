@@ -1,0 +1,15 @@
+<section id="estructura" data-transition="fade">
+<p class="ceja">Estructura del repositorio</p>
+<h2 class="titulo">Cada carpeta tiene una responsabilidad</h2>
+<div class="fila" style="gap:48px;">
+<p class="codigo entra" style="width:760px; font-size:23px;">proyecto/<br>├── compose.yaml · Dockerfile · Caddyfile<br>├── .env.example&#160;&#160;&#160;<span class="com"># .env no se sube</span><br>├── config/&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="com"># settings, urls</span><br>├── cuentas/&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="com"># registro, perfil</span><br>├── juego/<br>│&#160;&#160;&#160;├── sudoku.py&#160;&#160;&#160;&#160;&#160;&#160;<span class="com"># algoritmos</span><br>│&#160;&#160;&#160;├── niveles.py&#160;&#160;&#160;&#160;&#160;<span class="com"># parámetros</span><br>│&#160;&#160;&#160;├── servicios.py&#160;&#160;&#160;<span class="com"># reglas</span><br>│&#160;&#160;&#160;├── views.py · urls.py<br>│&#160;&#160;&#160;├── consultas.py&#160;&#160;&#160;<span class="com"># ranking</span><br>│&#160;&#160;&#160;├── management/commands/<br>│&#160;&#160;&#160;├── templates/ · static/<br>│&#160;&#160;&#160;└── tests.py<br>├── scripts/&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="com"># respaldo, carga</span><br>└── docs/</p>
+<div class="col" style="width:856px; gap:20px;">
+<p style="font-size:28px;">Una petición atraviesa tres capas:</p>
+<div class="tarjeta entra" style="--i:1;"><h3><span class="mono" style="font-size:30px;">views.py</span> recibe</h3><p>Comprueba la sesión, lee el JSON y traduce el resultado a una respuesta HTTP (200, 400, 404, 409).</p></div>
+<div class="tarjeta acento entra" style="--i:2;"><h3><span class="mono" style="font-size:30px;">servicios.py</span> decide</h3><p>Aplica las reglas dentro de una transacción: valida, actualiza el tablero, cierra la partida.</p></div>
+<div class="tarjeta indigo entra" style="--i:3;"><h3><span class="mono" style="font-size:30px;">models.py</span> guarda</h3><p>El ORM de Django persiste en PostgreSQL. <span class="mono" style="font-size:24px;">sudoku.py</span> son funciones puras, sin base de datos.</p></div>
+</div>
+</div>
+<div class="pie"><p class="marca">Estructura sugerida en la sección 11.1 del enunciado</p><p class="expone">Expone: Dilber</p></div>
+<aside>Seguimos la estructura que sugiere el enunciado. Dos apps de Django: cuentas (usuarios y perfil) y juego (todo lo demás). La clave para entender el código es la separación en capas: la vista es delgada, la lógica vive en servicios.py, y los algoritmos de Sudoku en sudoku.py no dependen de Django, por eso se pueden probar solos. scripts/ tiene los scripts de administración y docs/ las reglas, el diseño y la guía de despliegue.</aside>
+</section>

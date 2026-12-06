@@ -1,0 +1,16 @@
+<section id="seguimiento" class="alterna" data-transition="fade">
+<p class="ceja">Usuarios y seguimiento</p>
+<h2 class="titulo">Cada jugador ve lo suyo; la clasificación es pública</h2>
+<div class="fila" style="gap:64px; justify-content:space-between;">
+<div class="col entra" style="width:760px; gap:20px;">
+<img class="captura" style="width:760px; height:475px;" src="/_blob/b9eb4c28ebd8b843ee6b3a413476c26c" alt="Perfil del jugador con estadísticas por nivel y controles de audio">
+<p style="font-size:26px;"><b style="color:#1D1B18;">Perfil:</b> jugadas, ganadas, % de victorias, mejor puntaje y tiempo promedio por nivel; volumen y silencio guardados.</p>
+</div>
+<div class="col entra" style="--i:1; width:760px; gap:20px;">
+<img class="captura" style="width:760px; height:475px;" src="/_blob/4ab7f91c97295f8361f6c6aff000ffa7" alt="Clasificación del nivel Normal: cinco jugadores ordenados por puntaje">
+<p style="font-size:26px;"><b style="color:#1D1B18;">Clasificación:</b> top 10 de ganadas por nivel, un registro por usuario; empate por menor duración.</p>
+</div>
+</div>
+<div class="pie"><p class="marca">Partida ajena → 404 · logout por POST · historial paginado</p><p class="expone">Expone: Erika</p></div>
+<aside>Registro con correo único y los validadores de contraseña de Django; el cierre de sesión es por POST. Todas las consultas filtran por el usuario de la sesión: abrir la partida de otro devuelve 404, no 403, para no revelar que existe. El perfil muestra estadísticas por nivel y guarda las preferencias de audio; el audio solo empieza tras pulsar Comenzar, porque los navegadores bloquean la reproducción automática. La clasificación usa una función de ventana (ROW_NUMBER) en PostgreSQL para quedarse con el mejor resultado de cada usuario, con desempate por duración y luego por fecha.</aside>
+</section>

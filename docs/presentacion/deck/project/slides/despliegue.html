@@ -1,0 +1,12 @@
+<section id="despliegue" class="alterna" data-transition="fade">
+<p class="ceja">Despliegue en la nube</p>
+<h2 class="titulo">De la VM Linux a una URL pública con HTTPS</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px;">
+<div class="tarjeta entra"><p class="ceja" style="margin-bottom:6px;">Preparar el servidor</p><h3>VM Linux</h3><p>Usuario no root, llave SSH, ufw con 22/80/443 y Docker oficial.</p></div>
+<div class="tarjeta entra" style="--i:1;"><p class="ceja" style="margin-bottom:6px;">Configurar</p><h3>Dominio y .env</h3><p>Registro DNS hacia la IP; <span class="mono">DJANGO_DEBUG=0</span>, ALLOWED_HOSTS y CSRF con el dominio.</p></div>
+<div class="tarjeta acento entra" style="--i:2;"><p class="ceja" style="margin-bottom:6px;">Publicar</p><h3>Caddy y HTTPS</h3><p>Caddy obtiene y renueva el certificado; HTTP redirige a HTTPS.</p></div>
+</div>
+<p class="codigo entra" style="--i:3; margin-top:32px;">$ git clone &lt;repositorio&gt; &amp;&amp; cp .env.example .env<br>$ docker compose build web &amp;&amp; docker compose up -d<br>$ docker compose exec web python manage.py migrate<br>$ docker compose exec web python manage.py collectstatic --noinput<br>$ docker compose exec web python manage.py check --deploy</p>
+<div class="pie"><p class="marca">URL pública: https://[dominio] · 16 pasos en docs/03-despliegue-y-administracion.md</p><p class="expone">Expone: Ruth</p></div>
+<aside>El despliegue sigue los 16 pasos del enunciado, documentados en docs/03. En resumen: una VM Linux con usuario no root y llave SSH, firewall con solo 22, 80 y 443, y Docker instalado del repositorio oficial. El dominio apunta a la IP; Caddy pide el certificado solo. Importante: Docker abre en el firewall los puertos que se publican aunque ufw no los permita; por eso la base no publica puertos. Comprobamos desde fuera que el 5432 no responde y que el sitio abre con candado desde datos móviles. [Completar con el dominio real y la captura del candado.]</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="flujo" data-transition="fade">
+<p class="ceja">Flujo de una jugada</p>
+<h2 class="titulo">Del clic a la respuesta: el navegador propone, Django decide</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px;">
+<div class="tarjeta entra"><p class="ceja" style="margin-bottom:6px;">Navegador · 1</p><h3>Clic o tecla</h3><p>partida.js arma la jugada con su número de secuencia.</p></div>
+<div class="tarjeta entra" style="--i:1;"><p class="ceja" style="margin-bottom:6px;">Navegador · 2</p><h3>fetch POST</h3><p class="mono" style="font-size:22px;">{numero: 18, tipo: "numero", f: 4, c: 7, valor: 3}</p></div>
+<div class="tarjeta acento entra" style="--i:2;"><p class="ceja" style="margin-bottom:6px;">Django · 3</p><h3>Bloquea la partida</h3><p>select_for_update dentro de una transacción.</p></div>
+<div class="tarjeta acento entra" style="--i:3;"><p class="ceja" style="margin-bottom:6px;">Django · 4</p><h3>Comprueba en orden</h3><p>¿Repetida? ¿Terminada (409)? ¿Secuencia? ¿Rango y casilla (400)?</p></div>
+<div class="tarjeta acento entra" style="--i:4;"><p class="ceja" style="margin-bottom:6px;">Django · 5</p><h3>Compara y guarda</h3><p>Contra la solución; suma error o fija el número; guarda el Movimiento.</p></div>
+<div class="tarjeta entra" style="--i:5;"><p class="ceja" style="margin-bottom:6px;">Navegador · 6</p><h3>Anima la respuesta</h3><p>Azul si acierta, rojo 0,5 s si falla, destello si completa una zona.</p></div>
+</div>
+<div class="pie"><p class="marca">api_accion → procesar_accion() en servicios.py</p><p class="expone">Expone: Noé</p></div>
+<aside>Recorrer los seis pasos. El navegador solo dice «quiero poner un 3 en la fila 4, columna 7, y esta es mi jugada 18», con el token CSRF. Django bloquea la fila de la partida para que dos jugadas simultáneas no se mezclen y comprueba en un orden pensado: primero si es una repetición (devuelve la misma respuesta), luego si la partida ya terminó (409), si el número de secuencia es el esperado, y al final las reglas (rango, casilla inicial). Solo entonces compara con la solución, que el navegador nunca recibe mientras se juega. La respuesta trae el estado público y los segundos restantes.</aside>
+</section>

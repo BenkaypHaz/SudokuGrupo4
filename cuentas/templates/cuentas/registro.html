@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta tarjeta-formulario">
+  <span class="antetitulo">Nuevo jugador</span>
+  <h1>Crear cuenta</h1>
+  <form method="post" class="formulario" novalidate>
+    {% csrf_token %}
+    {% include "campos.html" %}
+    <button class="boton boton-bloque" type="submit">Registrarme</button>
+  </form>
+  <p class="pie-formulario">¿Ya tienes cuenta? <a href="{% url 'cuentas:login' %}">Inicia sesión</a>.</p>
+</div>
+{% endblock %}

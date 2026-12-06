@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load sudoku_extras %}
+{% block titulo %}Elegir nivel{% endblock %}
+
+{% block contenido %}
+<header class="encabezado-pagina">
+  <span class="antetitulo">Nueva partida</span>
+  <h1>Elige la dificultad</h1>
+  <p>Los niveles cambian el tablero, las casillas iniciales, el tiempo, los errores permitidos y las ayudas. El reloj empieza en el servidor en cuanto comienzas.</p>
+</header>
+
+{% if partida_en_curso %}
+  <div class="tarjeta" style="margin-bottom:1.5rem; border-color: var(--indigo)">
+    <h3>Tienes una partida en curso</h3>
+    <p>Nivel {{ partida_en_curso.get_dificultad_display }}, iniciada a las {{ partida_en_curso.inicio_servidor|time:"H:i" }}. Si comienzas otra, la actual quedará como <strong>abandonada</strong> (puntaje 0, cuenta como derrota).</p>
+    <a class="boton" href="{{ partida_en_curso.get_absolute_url }}">Continuar la partida</a>
+  </div>
+{% endif %}
+
+<div class="niveles">
+  {% for nivel in niveles %}
+    <article class="nivel">
+      <span class="nivel-multiplicador">× {{ nivel.multiplicador }}</span>
+      <h2 class="nivel-nombre">{{ nivel.nombre }}</h2>
+      <ul class="nivel-datos">
+        <li><span>Tablero</span><span>{{ nivel.tamano }} × {{ nivel.tamano }} ({{ nivel.casillas_totales }})</span></li>
+        <li><span>Bloques</span><span>{{ nivel.bloque.0 }} × {{ nivel.bloque.1 }}</span></li>
+        <li><span>Casillas iniciales</span><span>{{ nivel.casillas_iniciales }}</span></li>
+        <li><span>Por completar</span><span>{{ nivel.casillas_por_completar }}</span></li>
+        <li><span>Tiempo</span><span>{{ nivel.limite_segundos|mmss }} ({{ nivel.limite_segundos }} s)</span></li>
+        <li><span>Errores permitidos</span><span>{{ nivel.errores_permitidos }}</span></li>
+        <li><span>Pistas de ayuda</span><span>{% if nivel.pistas_ayuda %}{{ nivel.pistas_ayuda }} (−{{ nivel.costo_pista }} c/u){% else %}Ninguna{% endif %}</span></li>
+        <li><span>Resalta conflictos</span><span>{{ nivel.resaltar_conflictos|yesno:"Sí,No" }}</span></li>
+      </ul>
+      <form method="post" action="{% url 'juego:nueva_partida' %}" {% if partida_en_curso %}data-confirmar="Tu partida actual quedará como ABANDONADA. ¿Comenzar una nueva en {{ nivel.nombre }}?"{% endif %}>
+        {% csrf_token %}
+        <input type="hidden" name="dificultad" value="{{ nivel.clave }}">
+        {% if partida_en_curso %}
+          <input type="hidden" name="confirmar" value="1">
+          <button class="boton boton-peligro boton-bloque" type="submit">Abandonar y comenzar</button>
+        {% else %}
+          <button class="boton boton-bloque" type="submit">Comenzar</button>
+        {% endif %}
+      </form>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll("form[data-confirmar]").forEach(function (form) {
+    form.addEventListener("submit", function (evento) {
+      if (!window.confirm(form.dataset.confirmar)) evento.preventDefault();
+    });
+  });
+</script>
+{% endblock %}

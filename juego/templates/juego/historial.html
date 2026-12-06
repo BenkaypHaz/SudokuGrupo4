@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load sudoku_extras %}
+{% block titulo %}Historial{% endblock %}
+
+{% block contenido %}
+<header class="encabezado-pagina">
+  <span class="antetitulo">Tus partidas</span>
+  <h1>Historial</h1>
+  <p>{{ pagina.paginator.count }} partida{{ pagina.paginator.count|pluralize }} registrada{{ pagina.paginator.count|pluralize }}. Abandonos y tiempo agotado cuentan como derrotas con puntaje 0.</p>
+</header>
+
+<div class="tarjeta">
+  <table class="tabla tabla-apilable">
+    <thead>
+      <tr><th>Fecha</th><th>Nivel</th><th>Resultado</th><th class="num">Duración</th><th class="num">Errores</th><th class="num">Puntaje</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for partida in pagina %}
+        <tr>
+          <td data-etiqueta="Fecha">{{ partida.inicio_servidor|date:"d/m/Y H:i" }}</td>
+          <td data-etiqueta="Nivel">{{ partida.get_dificultad_display }}</td>
+          <td data-etiqueta="Resultado"><span class="insignia {{ partida.estado|clase_estado }}">{{ partida.get_estado_display }}</span></td>
+          <td data-etiqueta="Duración" class="num">{{ partida.duracion_segundos|mmss }}</td>
+          <td data-etiqueta="Errores" class="num">{{ partida.errores }}</td>
+          <td data-etiqueta="Puntaje" class="num"><strong>{{ partida.puntaje }}</strong></td>
+          <td data-etiqueta="">
+            {% if partida.en_curso %}<a href="{{ partida.get_absolute_url }}">Continuar</a>
+            {% else %}<a href="{{ partida.get_resultado_url }}">Ver</a>{% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="tabla-vacia">Aún no has jugado. <a href="{% url 'juego:jugar' %}">Empieza una partida</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if pagina.paginator.num_pages > 1 %}
+    <nav class="paginacion" aria-label="Paginación">
+      {% if pagina.has_previous %}
+        <a class="boton boton-secundario" href="?pagina=1">« Primera</a>
+        <a class="boton boton-secundario" href="?pagina={{ pagina.previous_page_number }}">‹ Anterior</a>
+      {% endif %}
+      <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+      {% if pagina.has_next %}
+        <a class="boton boton-secundario" href="?pagina={{ pagina.next_page_number }}">Siguiente ›</a>
+        <a class="boton boton-secundario" href="?pagina={{ pagina.paginator.num_pages }}">Última »</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

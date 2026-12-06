@@ -1,0 +1,24 @@
+--- 02:37:11
+NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O   PIDS
+proyecto4-sudoku-proxy-1   0.00%     18.8MiB / 15.59GiB    0.12%     131kB / 187kB     0B / 0B     16
+proyecto4-sudoku-web-1     0.01%     132.2MiB / 512MiB     25.81%    5.92kB / 4.04kB   0B / 0B     5
+proyecto4-sudoku-db-1      0.02%     46.71MiB / 15.59GiB   0.29%     690kB / 517kB     0B / 0B     7
+chat-minio                 0.00%     257.4MiB / 15.59GiB   1.61%     235kB / 6.51MB    0B / 0B     17
+chat-wv                    0.53%     60.87MiB / 15.59GiB   0.38%     1.04MB / 596kB    0B / 0B     17
+chat-pg                    0.00%     71.57MiB / 15.59GiB   0.45%     2.58MB / 4.51MB   0B / 0B     9
+--- 02:37:16
+NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O   PIDS
+proyecto4-sudoku-proxy-1   0.00%     18.8MiB / 15.59GiB    0.12%     131kB / 187kB     0B / 0B     16
+proyecto4-sudoku-web-1     91.50%    174.1MiB / 512MiB     34.01%    232kB / 442kB     0B / 0B     6
+proyecto4-sudoku-db-1      3.15%     48.03MiB / 15.59GiB   0.30%     1.2MB / 779kB     0B / 0B     8
+chat-minio                 0.03%     257.5MiB / 15.59GiB   1.61%     235kB / 6.51MB    0B / 0B     17
+chat-wv                    0.51%     60.98MiB / 15.59GiB   0.38%     1.04MB / 596kB    0B / 0B     17
+chat-pg                    0.00%     71.57MiB / 15.59GiB   0.45%     2.58MB / 4.51MB   0B / 0B     9
+--- 02:37:20
+NAME                       CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O   PIDS
+proyecto4-sudoku-proxy-1   0.00%     18.8MiB / 15.59GiB    0.12%     131kB / 187kB     0B / 0B     16
+proyecto4-sudoku-web-1     0.01%     132.3MiB / 512MiB     25.83%    302kB / 584kB     0B / 0B     5
+proyecto4-sudoku-db-1      0.00%     46.63MiB / 15.59GiB   0.29%     1.27MB / 814kB    0B / 0B     7
+chat-minio                 0.00%     257.3MiB / 15.59GiB   1.61%     235kB / 6.51MB    0B / 0B     17
+chat-wv                    0.54%     60.86MiB / 15.59GiB   0.38%     1.04MB / 596kB    0B / 0B     17
+chat-pg                    0.00%     71.72MiB / 15.59GiB   0.45%     2.58MB / 4.51MB   0B / 0B     9

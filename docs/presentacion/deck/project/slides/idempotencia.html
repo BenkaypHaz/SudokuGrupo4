@@ -1,0 +1,21 @@
+<section id="idempotencia" class="alterna" data-transition="fade">
+<p class="ceja">Idempotencia y tiempo del servidor</p>
+<h2 class="titulo">Nada se cuenta dos veces y el reloj no se reinicia</h2>
+<div class="fila" style="gap:48px;">
+<div class="col" style="width:720px; gap:20px;">
+<p class="codigo entra"><span class="com"># Única transición posible desde EN_CURSO</span><br>actualizadas = Partida.objects.filter(<br>&#160;&#160;&#160;&#160;pk=partida.pk, estado=<span class="str">"EN_CURSO"</span>,<br>).update(<br>&#160;&#160;&#160;&#160;estado=estado, fin_servidor=fin,<br>&#160;&#160;&#160;&#160;duracion_segundos=duracion,<br>&#160;&#160;&#160;&#160;puntaje=puntaje,<br>)<br><span class="com"># un segundo cierre actualiza 0 filas</span></p>
+<p style="font-size:26px;">Un <span class="mono" style="font-size:24px;">UPDATE … WHERE estado = 'EN_CURSO'</span>: el puntaje se guarda una sola vez aunque el cierre llegue repetido.</p>
+</div>
+<table class="tabla entra" style="--i:1; width:896px; font-size:24px;">
+<tr><th style="width:40%;">Situación</th><th style="width:60%;">Qué hace el servidor</th></tr>
+<tr><td>Recargar la página</td><td>Mismo estado y segundos reales</td></tr>
+<tr><td>Cerrar la pestaña</td><td>El tiempo sigue corriendo</td></tr>
+<tr><td>Perder la conexión</td><td>Reintento con el mismo número</td></tr>
+<tr><td>Jugada repetida</td><td>Misma respuesta, sin aplicarla</td></tr>
+<tr><td>Latencia</td><td>Acepta hasta 2 s tras el límite</td></tr>
+<tr><td>Partida vencida</td><td>Se cierra al consultarla</td></tr>
+</table>
+</div>
+<div class="pie"><p class="marca">Pruebas C07, C09 y C10</p><p class="expone">Expone: Noé</p></div>
+<aside>Tres ideas. Primero, el número de secuencia más la restricción única (partida, numero): si la misma jugada llega dos veces, la segunda recibe la respuesta guardada. Segundo, el cierre: es un UPDATE condicionado a que la partida siga EN_CURSO; si dos peticiones intentan cerrarla, solo una actualiza la fila y el puntaje se guarda una vez. Tercero, el tiempo: Django guarda inicio_servidor y el límite; los segundos restantes se calculan en cada respuesta. Hay 2 s de gracia por latencia, y las partidas vencidas se cierran de forma perezosa al consultarlas, además del comando cerrar_partidas_vencidas.</aside>
+</section>

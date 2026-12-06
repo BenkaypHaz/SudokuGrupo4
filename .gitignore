@@ -1,0 +1,23 @@
+# Secretos: solo se sube .env.example
+.env
+.env.*
+!.env.example
+
+# Entornos y cachés de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Datos locales y generados
+db.sqlite3
+staticfiles/
+
+# Respaldos de PostgreSQL
+respaldos/
+*.dump
+
+# Editores
+.vscode/
+.idea/
+.claude/settings.local.json

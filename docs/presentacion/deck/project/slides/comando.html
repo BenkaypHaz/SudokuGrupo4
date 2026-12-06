@@ -1,0 +1,12 @@
+<section id="comando" class="alterna" data-transition="fade">
+<p class="ceja">Comando de administración</p>
+<h2 class="titulo">La generación pesa en CPU, por eso va aparte del juego</h2>
+<p class="codigo entra" style="margin-bottom:48px;">$ docker compose exec web python manage.py generar_sudokus --cantidad 20<br><span class="com">Nivel&#160;&#160;&#160;&#160;Nuevas&#160;&#160;Prom ms&#160;&#160;Mín ms&#160;&#160;Máx ms&#160;&#160;...&#160;&#160;En BD</span></p>
+<div class="fila" style="gap:32px;">
+<div class="tarjeta entra" style="--i:1; flex:1;"><p class="numero">0,01 %</p><p class="etiqueta" style="margin-top:12px;">CPU del contenedor web en reposo</p></div>
+<div class="tarjeta acento entra" style="--i:2; flex:1;"><p class="numero rojo">91,5 %</p><p class="etiqueta" style="margin-top:12px;">CPU de web generando 450 tableros, con límite de 1 CPU</p></div>
+<div class="tarjeta entra" style="--i:3; flex:1;"><p class="numero azul">1–15</p><p class="etiqueta" style="margin-top:12px;">milisegundos por tablero; el tiempo se guarda en cada plantilla</p></div>
+</div>
+<div class="pie"><p class="marca">Caso S6 · docker stats durante la generación</p><p class="expone">Expone: Alex</p></div>
+<aside>generar_sudokus es un comando de Django: se ejecuta dentro del contenedor web, no en cada partida. Así el jugador nunca espera a que se genere un tablero: solo se elige una plantilla ya guardada. El comando imprime tiempos por nivel y la CPU usada, y cada plantilla guarda su tiempo de generación para el informe. Con docker stats medimos el contraste: 0,01 % en reposo y 91,5 % mientras genera, casi el límite de 1 CPU que le pusimos al contenedor; ese límite lo aplica cgroups. En la VM se repite la medición y se documenta en el informe.</aside>
+</section>

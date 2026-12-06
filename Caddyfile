@@ -1,0 +1,17 @@
+# Caddy obtiene y renueva el certificado HTTPS automáticamente para {$DOMINIO}
+# y redirige HTTP → HTTPS. Con DOMINIO=localhost usa una autoridad local (pruebas).
+{$DOMINIO} {
+    encode gzip
+
+    # Archivos estáticos generados por collectstatic (volumen "static")
+    handle_path /static/* {
+        root * /srv/static
+        header Cache-Control "public, max-age=86400"
+        file_server
+    }
+
+    # Todo lo demás va a Gunicorn por la red interna "frontend"
+    handle {
+        reverse_proxy web:8000
+    }
+}

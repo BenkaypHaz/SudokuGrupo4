@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load sudoku_extras %}
+{% block titulo %}Clasificación · {{ nivel.nombre }}{% endblock %}
+
+{% block contenido %}
+<header class="encabezado-pagina">
+  <span class="antetitulo">Los 10 mejores</span>
+  <h1>Clasificación</h1>
+  <p>Solo partidas ganadas, un registro por jugador (su mejor resultado). Empates: gana la menor duración y luego la fecha más antigua.</p>
+</header>
+
+<nav class="pestanas" aria-label="Nivel">
+  {% for n in niveles %}
+    <a href="?nivel={{ n.clave }}" {% if n.clave == nivel.clave %}aria-current="page"{% endif %}>{{ n.nombre }}</a>
+  {% endfor %}
+</nav>
+
+<div class="tarjeta">
+  <table class="tabla tabla-apilable">
+    <thead>
+      <tr><th>#</th><th>Jugador</th><th class="num">Puntaje</th><th class="num">Duración</th><th class="num">Errores</th><th>Fecha</th></tr>
+    </thead>
+    <tbody>
+      {% for registro in registros %}
+        <tr class="{% if forloop.counter <= 3 %}podio-{{ forloop.counter }}{% endif %}">
+          <td data-etiqueta="Posición"><span class="medalla">{{ forloop.counter }}</span></td>
+          <td data-etiqueta="Jugador"><strong>{{ registro.usuario.perfil.nombre_publico|default:registro.usuario.username }}</strong></td>
+          <td data-etiqueta="Puntaje" class="num"><strong>{{ registro.puntaje }}</strong></td>
+          <td data-etiqueta="Duración" class="num">{{ registro.duracion_segundos|mmss }}</td>
+          <td data-etiqueta="Errores" class="num">{{ registro.errores }}</td>
+          <td data-etiqueta="Fecha">{{ registro.fin_servidor|date:"d/m/Y" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="tabla-vacia">Todavía nadie ha ganado en {{ nivel.nombre }}. ¡Sé el primero!</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

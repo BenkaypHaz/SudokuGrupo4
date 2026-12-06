@@ -1,0 +1,19 @@
+# Lo que no debe entrar en la imagen (secretos, entornos locales, datos y repositorio)
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+venv/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+respaldos/
+*.dump
+docs/
+tasks/
+.claude/
+.vscode/
+.idea/

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta tarjeta-formulario">
+  <span class="antetitulo">Bienvenido de nuevo</span>
+  <h1>Iniciar sesión</h1>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {% include "campos.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="boton boton-bloque" type="submit">Entrar</button>
+  </form>
+  <p class="pie-formulario">¿No tienes cuenta? <a href="{% url 'cuentas:registro' %}">Regístrate</a>.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+<section id="conclusiones" data-transition="fade">
+<p class="ceja">Conclusiones</p>
+<h2 class="titulo">Lo que aprendimos de la pila completa</h2>
+<div class="fila" style="gap:56px;">
+<div class="col" style="width:600px; gap:0;">
+<div class="tarjeta entra" style="border-radius:12px 12px 0 0;"><p style="font-size:28px; color:#1D1B18;"><b>Aplicación</b> · Django + Gunicorn</p></div>
+<div class="tarjeta entra" style="--i:1; border-top:none; border-radius:0;"><p style="font-size:28px; color:#1D1B18;"><b>Contenedores</b> · proxy, web, db</p></div>
+<div class="tarjeta entra" style="--i:2; border-top:none; border-radius:0;"><p style="font-size:28px; color:#1D1B18;"><b>Docker</b> · namespaces y cgroups</p></div>
+<div class="tarjeta entra" style="--i:3; border-top:none; border-radius:0;"><p style="font-size:28px; color:#1D1B18;"><b>Linux</b> · un solo kernel compartido</p></div>
+<div class="tarjeta acento entra" style="--i:4; border-radius:0 0 12px 12px;"><p style="font-size:28px; color:#1D1B18;"><b>VM</b> · vCPU, RAM y disco asignados</p></div>
+</div>
+<div class="col" style="width:1008px; gap:28px;">
+<div class="paso entra" style="--i:1;"><p class="n">1</p><p>Un contenedor no es una máquina virtual: son procesos del host aislados, y todos usan el mismo kernel.</p></div>
+<div class="paso entra" style="--i:2;"><p class="n">2</p><p>La CPU se nota donde hay cálculo: generar tableros llena el límite; atender jugadas casi no consume.</p></div>
+<div class="paso entra" style="--i:3;"><p class="n">3</p><p>Las reglas más importantes las garantiza la base de datos, no solo el código.</p></div>
+<div class="paso entra" style="--i:4;"><p class="n">4</p><p>Exponer lo mínimo es seguridad: solo el proxy publica puertos y la base vive en una red interna.</p></div>
+</div>
+</div>
+<div class="pie"><p class="marca">Hardware → Linux → Docker → contenedores → aplicación</p><p class="expone">Expone: Yolanda</p></div>
+<aside>Cerrar con la relación que pide la asignatura. La pila de la izquierda va de abajo arriba: la VM recibe vCPU, RAM y disco asignados por el proveedor; Linux los administra; Docker usa namespaces para aislar lo que ve cada contenedor y cgroups para limitar cuánto consume; encima corren nuestros tres servicios. Lo comprobamos con uname -r: el host y el contenedor muestran el mismo kernel. Y lo medimos: la generación de tableros sube la CPU de web casi al límite, mientras que jugar apenas la mueve.</aside>
+</section>
