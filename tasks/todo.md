@@ -22,7 +22,7 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
 - [x] Perfil con estadísticas por nivel y preferencias de audio guardadas
 - [x] Historial paginado, resultado, clasificación pública por nivel (top 10, uno por usuario)
 - [x] Controles de volumen/silencio y motor de audio (Web Audio API)
-- [ ] (Usuario) Archivos de audio y su fila en `CREDITOS.md`
+- [x] Archivos de audio sintetizados con `scripts/generar_audio.py` y su fila en `CREDITOS.md` (verificados en producción)
 
 ## Fase 5 · Contenerización (H5 · Revisión 2)
 - [x] `Dockerfile` (usuario no root), `compose.yaml` (proxy, web, db; red backend interna; pgdata/static; límites; healthchecks), `Caddyfile`, `.env.example`
@@ -42,8 +42,8 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
 - [x] Números reales de la VM en la presentación (administración y comando)
 - [ ] (Grupo) Commits de cada integrante en el repositorio
 - [x] Informe técnico PDF (29 páginas): `docs/informe/Informe-Tecnico-Sudoku-Grupo4.pdf`, se regenera con `node docs/informe/generar_pdf.mjs`
-- [ ] (Grupo) Logo de la UTH en `docs/informe/logo-uth.png` y regenerar el PDF
-- [ ] (Grupo) Capturas: candado desde datos móviles (paso 11 / C16), teléfono real (C13), dos usuarios simultáneos (C14)
+- [x] Logo de la UTH en la portada del informe
+- [x] Capturas desde el teléfono (candado y pantalla principal) en el informe; C14 retirado por acuerdo con el ingeniero
 
 ## Revisión
 - 2026-10-07 · Verificado en local:
