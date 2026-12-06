@@ -118,6 +118,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{% static 'juego/js/audio.js' %}"></script>
-<script src="{% static 'juego/js/partida.js' %}"></script>
+<script src="{% static 'juego/js/audio.js' %}?v={{ VERSION_ESTATICOS }}"></script>
+<script src="{% static 'juego/js/partida.js' %}?v={{ VERSION_ESTATICOS }}"></script>
 {% endblock %}
