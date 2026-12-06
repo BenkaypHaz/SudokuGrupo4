@@ -2,6 +2,31 @@
 
 Guía para publicar el Sudoku en una VM Linux (por ejemplo, Ubuntu Server 24.04 LTS) y obtener las evidencias de las secciones 6.6, 7 y 8. Cada paso deja una captura o salida de comando para el informe.
 
+## 0. Servidor del grupo (desplegado)
+
+| Dato | Valor |
+|---|---|
+| URL | https://grupo4sudokuuth.bid (certificado Let's Encrypt emitido por Caddy) |
+| Proveedor | Microsoft Azure for Students · región North Central US |
+| VM | `sudoku-grupo4`, tamaño Standard_B2ats_v2 (2 vCPU AMD, 1 GB RAM + 2 GB de swap), disco 30 GB |
+| Sistema | Ubuntu Server 24.04 LTS · usuario `azureuser` (no root, grupo `docker`) |
+| Acceso | Solo llave SSH (`PasswordAuthentication no`, `PermitRootLogin no`) |
+| Firewall | Grupo de seguridad de Azure y `ufw`: solo 22, 80 y 443. El 5432 no responde desde fuera |
+| DNS | Cloudflare, registro A `grupo4sudokuuth.bid → IP pública`, en modo *DNS only* para que Caddy obtenga su propio certificado |
+| Código | `~/proyecto` (clon de este repositorio) con `.env` propio (permisos 600) |
+
+Se intentó primero Oracle Cloud Free Tier (región Bogotá), pero no había capacidad para ninguna forma de VM; por eso se usó Azure for Students. La VM de Azure se creó desde Cloud Shell:
+
+```bash
+az group create -n rg-sudoku -l eastus
+az vm create -g rg-sudoku -l northcentralus -n sudoku-grupo4 --image Ubuntu2404 \
+  --size Standard_B2ats_v2 --admin-username azureuser --ssh-key-values "<llave pública>" \
+  --public-ip-sku Standard --nsg-rule SSH
+az vm open-port -g rg-sudoku -n sudoku-grupo4 --port 80,443 --priority 1010
+```
+
+Notas: la suscripción de estudiante solo permite ciertas regiones (`az policy assignment list`) y había que registrar los proveedores `Microsoft.Compute` y `Microsoft.Network` antes del primer `az vm create`.
+
 ## 1. Preparar el servidor (una vez)
 
 Recursos orientativos: 1 a 2 vCPU, 2 GB de RAM (o 1 GB + 2 GB de swap), 20 GB de disco, IP pública.

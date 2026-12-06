@@ -4,9 +4,9 @@ Juego web de Sudoku de un jugador. **El navegador muestra y anima; Django decide
 
 | | |
 |---|---|
-| URL pública | `https://<dominio>` *(completar al desplegar)* |
-| Usuario de prueba | `<usuario>` / `<contraseña>` *(completar al desplegar)* |
-| Integrantes | *(completar: nombre y número de cuenta)* |
+| URL pública | https://grupo4sudokuuth.bid |
+| Usuario de prueba | `prueba` / `Sudoku-20fa6b6ed56d` |
+| Integrantes | José Benkay Zelaya Ham (202410010191) · Jesús Andrés Herrera Velásquez (202010010221) · Dilber Alexander Betanco Ordóñez (202410110206) · Alex Eduardo Moreno Ortez (202330110123) · Noé Rafael Banegas Núñez (202410110014) · Erika Patricia Lagos (201910110345) · Ruth Lizeth Palacios Ordóñez (202410110195) · Yolanda Isamary Godoy Sierra (202410110402) |
 
 ## Contenido
 
@@ -66,7 +66,7 @@ Guía completa: [docs/03-despliegue-y-administracion.md](docs/03-despliegue-y-ad
 | Respaldo | `bash scripts/respaldar.sh` |
 | Recuperación | `bash scripts/restaurar.sh respaldos/<archivo>.dump` |
 | Persistencia | `docker compose down` (sin `-v`) y `docker compose up -d` |
-| Prueba de carga (desde fuera) | `bash scripts/prueba_carga.sh https://<dominio>` |
+| Prueba de carga (desde fuera) | `bash scripts/prueba_carga.sh https://grupo4sudokuuth.bid` |
 | Pruebas automatizadas | `docker compose exec web python manage.py test` |
 | Verificar plantillas (S1) | `docker compose exec web python manage.py verificar_sudokus` |
 | Carga de CPU para S6 | `docker compose exec web python manage.py generar_sudokus --cantidad 300` |

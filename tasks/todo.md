@@ -31,13 +31,16 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
 ## Fase 6–7 · Despliegue, pruebas y recursos (H6–H7)
 - [x] Scripts: `respaldar.sh`, `restaurar.sh`, `evidencias.sh`, `monitorear.sh`, `prueba_carga.sh`
 - [x] Guía `docs/03-despliegue-y-administracion.md` (servidor, 16 pasos, evidencias, carga, respaldo, fallo controlado)
-- [ ] (Grupo) Desplegar en la VM, capturar evidencias, prueba de carga, fallo controlado
+- [x] Desplegar en la VM (Azure for Students, https://grupo4sudokuuth.bid)
+- [ ] (Grupo) Capturar evidencias (`scripts/evidencias.sh`), prueba de carga, fallo controlado y respaldo en la VM
 
 ## Fase 8 · Documentación (H8)
 - [x] `README.md`, `CREDITOS.md`, `docs/bitacora-ia.md`
-- [ ] (Grupo) Completar en README: URL, usuario de prueba, integrantes
+- [x] Completar en README: URL, usuario de prueba, integrantes
 - [x] Presentación (19 diapositivas, 8 expositores) — fuente en `docs/presentacion/deck/`, capturas en `docs/presentacion/capturas/`
-- [ ] (Grupo) Completar en la presentación el dominio real y los números de la VM (despliegue, administración, cierre)
+- [x] Dominio real en la presentación (despliegue y cierre)
+- [ ] (Grupo) Números reales de la VM en la nota de administración (carga, fallo controlado)
+- [ ] (Grupo) Commits de cada integrante en el repositorio
 - [ ] (Grupo) Informe técnico PDF ≥ 15 páginas
 
 ## Revisión
@@ -49,3 +52,9 @@ Plan de trabajo derivado de `Proyecto-4-ARQ-Sudoku.docx`. Cada fase termina con 
   - Respaldo → borrar usuario → restaurar → el usuario volvió.
   - S6: CPU de web 0,01 % en reposo → 91,5 % generando 450 tableros (límite 1 CPU).
 - Decisión de reglas: se pierde al **superar** los errores permitidos (error permitidos + 1).
+- 2026-12-05 · Despliegue en producción:
+  - Oracle Free Tier (Bogotá) sin capacidad en A1, E4, E5 ni Standard3 → Azure for Students, VM `sudoku-grupo4` Standard_B2ats_v2 (2 vCPU, 1 GB + 2 GB swap) en North Central US.
+  - DNS en Cloudflare (A, solo DNS) → Caddy obtuvo certificado Let's Encrypt. HTTP 308 → HTTPS, HSTS 3600, `/salud/` 200, 5432 cerrado desde fuera.
+  - ufw 22/80/443, solo llave SSH, sin root por SSH. `check --deploy`: solo W005/W021 (subdominios/preload de HSTS, intencional).
+  - Prueba de humo en producción: crear partida, pista, jugada repetida idempotente, abandonar, resultado, historial, clasificación.
+  - Credenciales de admin en `.env.credenciales` (local, ignorado por git).
